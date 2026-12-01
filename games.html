@@ -224,6 +224,43 @@
                     color: #00ffbb;
                 }
 
+        .game-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .game-nav a {
+            margin: 0;
+            padding: 10px;
+            background: #c0c0c0;
+            border: 2px outset #ffffff;
+            font-size: 10px;
+        }
+
+        .game-nav a[aria-current="page"] {
+            background: #00ffbb;
+            border-style: inset;
+        }
+
+        .game-nav a:hover {
+            color: #000080;
+        }
+
+        .game-panel {
+            display: none;
+        }
+
+        #wellbound, .game-panel:target {
+            display: block;
+        }
+
+        #permafrost:target ~ #wellbound,
+        #chunklands:target ~ #wellbound {
+            display: none;
+        }
+
         h1 {
             font-size: 18px;
             text-align: center;
@@ -375,6 +412,20 @@
             font-weight: bold;
             cursor: pointer;
         }
+
+        @media (max-width: 768px) {
+            nav[aria-label="Main navigation"] {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+            }
+
+            nav[aria-label="Main navigation"] a {
+                margin-right: 0;
+                font-size: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -400,42 +451,90 @@
         </div>
 
         <div class="content">
-            <nav>
+            <nav aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="games.html">Games</a>
                 <a href="minecraft.html">Minecraft</a>
                 <a href="youtube.html">YouTube</a>
                 <a href="support.html">Support Me!</a>
+                <a href="friends.html">Friends!</a>
             </nav>
 
             <h1>My Games</h1>
 
-            <img src="WellboundTitle.png" alt="Wellbound Title">
+            <nav class="game-nav" aria-label="Choose a game">
+                <a href="#wellbound" aria-current="page">WellBound</a>
+                <a href="#permafrost">PermaFrost</a>
+                <a href="#chunklands">ChunkLands</a>
+            </nav>
 
-            <h2>WellBound</h2>
-            <p>WellBound is a game with a randomly generated level every time you play it. The player wakes up in a strange grassy world surrounded by wilderness on all sides. The player must learn to survive to escape or solve the final puzzle.</p>
+            <div class="game-panels">
+                <section id="permafrost" class="game-panel" aria-labelledby="permafrost-title">
+                    <h2 id="permafrost-title">PermaFrost</h2>
+                    <p><strong>A World Without a Sun:</strong> Humanity's last hope is a sunless planet that should have frozen long ago. When a colony ship crashes into a brutal conflict on its icy surface, your escape takes you down into the ancient machine hidden beneath it.</p>
+                    <p><strong>Keep Moving:</strong> PermaFrost is a first-person momentum platformer about finding your own path through danger. Grapple across gaps, build speed with slides and use the environment to keep moving rather than fighting everything in your way.</p>
+                    <p><strong>Paths Through the Chaos:</strong> The planned levels encourage inventive movement instead of a single set route. Steam vents can launch you through the air, while icy slopes and broken structures offer opportunities to carry your momentum forward.</p>
+                    <p><strong>Into the Depths:</strong> The descent leads from a frozen metal crust into humid, overgrown ruins lit by strange life, and onward toward the planet's burning core. Creatures adapted to each layer turn the journey into a desperate chase through a world that was built, not born.</p>
+                    <p><strong>Outrun the Threat:</strong> Surviving isn't just about speed. Use the surroundings to throw pursuers off your trail, stun them with objects or lure them into hazards when there is no safe way around.</p>
+                    <p><strong>Humanity's Divisions:</strong> Long before the main ship arrived, an under-equipped scouting mission was sent ahead. Its descendants are still on the surface, and the crash exposes the divisions humanity brought with it to this supposed new beginning.</p>
+                    <h3>Hiring for PermaFrost</h3>
+                    <ul>
+                        <li>3D Character Artist</li>
+                        <li>Environment Artist</li>
+                        <li>Level Designer</li>
+                    </ul>
+                    <p>Interested? Email <a href="mailto:madsandgames@yahoo.com">madsandgames@yahoo.com</a> with the project and role you're interested in.</p>
+                </section>
 
-            <h3><span class="highlight">[</span>Development Log<span class="highlight">]</span></h3>
-            <div class="commit-box" id="commit-log">
-                Initializing system... Checking for updates...
-            </div>
+                <section id="chunklands" class="game-panel" aria-labelledby="chunklands-title">
+                    <h2 id="chunklands-title">ChunkLands</h2>
+                    <p><strong>A World to Shape:</strong> Build a colony in a wild voxel world, directing your settlers as they mine, grow food and turn the landscape into a home. From sprawling plains to mountains and winding caves, the terrain is a place to explore as well as reshape.</p>
+                    <p><strong>Two Ways to Play:</strong> In ChunkLands, you can plan from above or step directly into a colonist's shoes to explore and work in first person. When you return to the bigger picture, they carry on with the life and jobs you've given them.</p>
+                    <p><strong>Beyond the Fog:</strong> Your view from above follows the ground your colonists have actually explored: sending them into the unknown reveals more of the world. What lies beyond the fog might be a place for a new outpost, a source of supplies or a tunnel into the depths.</p>
+                    <p><strong>A Working Colony:</strong> Give settlers priorities and areas to work in, and watch a settlement take shape through their efforts. They gather materials, tend crops and craft supplies, turning individual jobs into the rhythms of a working colony.</p>
+                    <p><strong>From the Ground Up:</strong> Mark areas for mining or building, then assign colonists to carry out the work. The blocks they collect and the materials they carry help determine how your plans become real structures.</p>
+                    <p><strong>Keeping Everyone Fed:</strong> A grow zone can become a lasting source of food as settlers plant, harvest and replant crops. At crafting stations, work orders can keep essentials in production as your colony's supplies run low.</p>
+                    <h3>Hiring for ChunkLands</h3>
+                    <ul>
+                        <li>Programmers</li>
+                        <li>Pixel Artist</li>
+                        <li>Voxel Artist</li>
+                        <li>Systems Designer</li>
+                    </ul>
+                    <p>Interested? Email <a href="mailto:madsandgames@yahoo.com">madsandgames@yahoo.com</a> with the project and role you're interested in.</p>
+                </section>
 
-            <h3>Gameplay & Features</h3>
-            <ul>
-                <li><strong>World Generation:</strong> Three biomes: desert, swamp, forest, generated with Perlin noise.</li>
-                <li><strong>Difficulty System:</strong> Enemies gain speed, damage, and range over time.</li>
-                <li><strong>Crafting System:</strong> Combine items to create stamina food, effects, or traps.</li>
-                <li><strong>Ritual System:</strong> Complete sacrifice, resource, and sacred item rituals to escape.</li>
-            </ul>
+                <section id="wellbound" class="game-panel" aria-labelledby="wellbound-title">
+                    <img src="WellboundTitle.png" alt="WellBound title">
 
-            <img src="TheWellActivated.png" alt="The Well Activated">
+                    <h2 id="wellbound-title">WellBound</h2>
+                    <p><strong>Down the Well:</strong> You've fallen down a well into a strange wilderness, and the creatures lurking beyond the trees don't want you to leave. Each journey begins in a newly generated world, with greater dangers and more valuable discoveries waiting farther from the well.</p>
+                    <p><strong>Survive the Wilderness:</strong> Starting in the forest, you'll venture into swamps and deserts in search of resources. Combine what you find to make supplies and traps, and balance your hunger and stamina against the need to keep moving.</p>
+                    <p><strong>Craft to Endure:</strong> Every recipe begins with combining two items. Experiment with what you gather and use crafted traps to slow the creatures hunting you, especially when stopping to prepare is dangerous.</p>
+                    <p><strong>Rituals and Risk:</strong> Ritual sites offer a path toward escape, but completing each one brings more enemies your way. Preparation matters: the farther you travel from the well, the more dangerous the creatures become.</p>
+                    <p><strong>Power from the Fallen:</strong> A completed ritual site becomes a place to improve materials and items using souls dropped by defeated enemies. The risks you take can help you prepare for the journey ahead.</p>
+                    <p><strong>Those Who Came Before:</strong> This world has claimed others before you. Scattered remains and writings hint at previous survivors and the force behind the well, giving you glimpses of a mystery much older than your own arrival.</p>
 
-            <!-- LINK TO NEW DEDICATED FULLSCREEN PAGE -->
-            <a href="play-wellbound.html" class="btn btn-play">&#9654; PLAY IN BROWSER</a>
+                    <h3>Hiring for WellBound</h3>
+                    <ul>
+                        <li>Pixel Artist</li>
+                    </ul>
+                    <p>Interested? Email <a href="mailto:madsandgames@yahoo.com">madsandgames@yahoo.com</a> with the project and role you're interested in.</p>
 
-            <div class="button-group">
-                <a href="https://store.steampowered.com/app/4292280/WellBound/" target="_blank" class="btn">View on Steam</a>
-                <a href="https://discord.gg/mkCwxn9dcK" target="_blank" class="btn">Join Discord</a>
+                    <h3><span class="highlight">[</span>Development Log<span class="highlight">]</span></h3>
+                    <div class="commit-box" id="commit-log">
+                        Initializing system... Checking for updates...
+                    </div>
+
+                    <img src="TheWellActivated.png" alt="The Well Activated">
+
+                    <a href="play-wellbound.html" class="btn btn-play">&#9654; PLAY IN BROWSER</a>
+
+                    <div class="button-group">
+                        <a href="https://store.steampowered.com/app/4292280/WellBound/" target="_blank" class="btn">View on Steam</a>
+                        <a href="https://discord.gg/mkCwxn9dcK" target="_blank" class="btn">Join Discord</a>
+                    </div>
+                </section>
             </div>
 
             <a href="index.html" class="back-link">&lt; Back to Home</a>
@@ -448,6 +547,20 @@
     </div>
 
     <script>
+        const gameLinks = document.querySelectorAll('.game-nav a');
+        function updateGameNavigation() {
+            const currentGame = Array.from(gameLinks).find(link => link.hash === location.hash) || gameLinks[0];
+            gameLinks.forEach(link => {
+                if (link === currentGame) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+        window.addEventListener('hashchange', updateGameNavigation);
+        updateGameNavigation();
+
         async function fetchCommits() {
             const container = document.getElementById('commit-log');
             try {

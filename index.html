@@ -257,8 +257,17 @@
             margin-top: 0;
         }
 
-        p {
+        p, li {
             font-size: 10px;
+        }
+
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        .project {
+            margin-top: 30px;
         }
 
         .btn {
@@ -364,7 +373,7 @@
             h1, h2 {
                 font-size: 12px;
             }
-            p, .btn, .role-text {
+            p, li, .btn, .role-text {
                 font-size: 8px;
             }
             .link-text {
@@ -416,9 +425,54 @@
                 <a href="games.html" class="btn">View My Games</a>
             </div>
 
-            <h2>Latest Project: WellBound</h2>
+            <section aria-labelledby="poll-title">
+                <h2 id="poll-title">Vote for Your Favorite Projects</h2>
+                <p>Tell me which projects you're interested in!</p>
+                <div class="strawpoll-embed" id="strawpoll_XmZRQMAxwgd" style="height: 544px; max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column;">
+                    <iframe title="Vote for the projects you're interested in" id="strawpoll_iframe_XmZRQMAxwgd" src="https://strawpoll.com/embed/XmZRQMAxwgd" style="position: static; visibility: visible; display: block; width: 100%; flex-grow: 1;" frameborder="0" allowfullscreen allowtransparency>Loading...</iframe>
+                    <script async src="https://cdn.strawpoll.com/dist/widgets.js" charset="utf-8"></script>
+                </div>
+                <p>Having trouble loading the poll? <a href="https://strawpoll.com/XmZRQMAxwgd">Vote on StrawPoll</a>.</p>
+            </section>
 
-            <img src="Screenshot.PNG" alt="Game Screenshot">
+            <h2>My Games &amp; Hiring</h2>
+            <p>I'm looking to hire people to help bring my game projects to life. Interested in a role? Email <a href="mailto:madsandgames@yahoo.com">madsandgames@yahoo.com</a> and let me know which project and position you're interested in.</p>
+
+            <section class="project" aria-labelledby="home-wellbound-title">
+                <h2 id="home-wellbound-title">WellBound</h2>
+                <p>Survive a dangerous wilderness, craft supplies and find a way out of the world beneath the well.</p>
+                <img src="Screenshot.PNG" alt="WellBound game screenshot">
+                <p><strong>Hiring:</strong></p>
+                <ul>
+                    <li>Pixel Artist</li>
+                </ul>
+                <a href="games.html#wellbound" class="btn">Explore WellBound</a>
+            </section>
+
+            <section class="project" aria-labelledby="home-permafrost-title">
+                <h2 id="home-permafrost-title">PermaFrost</h2>
+                <p>Race through a sunless world in a first-person momentum platformer, descending into the ancient machine beneath its frozen surface.</p>
+                <p><strong>Hiring:</strong></p>
+                <ul>
+                    <li>3D Character Artist</li>
+                    <li>Environment Artist</li>
+                    <li>Level Designer</li>
+                </ul>
+                <a href="games.html#permafrost" class="btn">Explore PermaFrost</a>
+            </section>
+
+            <section class="project" aria-labelledby="home-chunklands-title">
+                <h2 id="home-chunklands-title">ChunkLands</h2>
+                <p>Build and explore a voxel colony, guiding settlers from above or stepping into their world in first person.</p>
+                <p><strong>Hiring:</strong></p>
+                <ul>
+                    <li>Programmers</li>
+                    <li>Pixel Artist</li>
+                    <li>Voxel Artist</li>
+                    <li>Systems Designer</li>
+                </ul>
+                <a href="games.html#chunklands" class="btn">Explore ChunkLands</a>
+            </section>
 
             <div class="button-group">
                 <a href="https://store.steampowered.com/app/4292280/WellBound/" target="_blank" class="btn">View on Steam</a>
