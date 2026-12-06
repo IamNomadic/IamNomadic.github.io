@@ -1,0 +1,27 @@
+name: Update latest YouTube video
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest upload
+        run: python scripts/update-latest-video.py
+      - name: Commit updated video
+        run: |
+          if git diff --quiet -- latest-video.json; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest-video.json
+          git commit -m "Update latest YouTube video" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git push
