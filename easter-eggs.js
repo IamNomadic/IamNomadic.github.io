@@ -2,21 +2,69 @@
     const storageKey = 'madsandgames-found-easter-eggs';
     const eggs = [
         {
-            id: 'konami',
-            title: 'Konami Code!',
-            message: 'Up, up, down, down, left, right, left, right, B, A. A true arcade classic.',
+            id: 'konami', title: 'Konami',
             keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'],
-            page: 'secret.html'
+            art: 'arcade', alt: 'An arcade cabinet lights up with thirty extra lives.',
+            color: '#ff537d', sound: [[392, 523], [523, 784], [784, 1047]], wave: 'square'
         },
-        { id: 'doom', title: 'DOOM: God Mode', message: 'IDDQD — you found the legendary cheat code.', keys: [...'iddqd'] },
-        { id: 'mario', title: 'Super Mario!', message: 'It’s-a you! A power-up for your secret-hunting skills.', keys: [...'mario'] },
-        { id: 'pacman', title: 'Pac-Man!', message: 'Waka waka! You cleared another maze.', keys: [...'waka'] },
-        { id: 'tetris', title: 'Tetris!', message: 'A perfect line clear. Nicely stacked.', keys: [...'tetris'] },
-        { id: 'sonic', title: 'Sonic the Hedgehog!', message: 'Gotta go fast — another secret in the bag!', keys: [...'sonic'] },
-        { id: 'zelda', title: 'The Legend of Zelda!', message: 'It’s dangerous to go alone. Take this secret!', keys: [...'zelda'] },
-        { id: 'street-fighter', title: 'Street Fighter II!', message: 'Hadouken! You landed a secret hit.', keys: [...'hadouken'] },
-        { id: 'mortal-kombat', title: 'Mortal Kombat!', message: 'Finish Him! You uncovered another hidden fatality.', keys: [...'finishhim'] },
-        { id: 'space-invaders', title: 'Space Invaders!', message: 'Insert coin. The arcade cabinet has one more secret.', keys: [...'insertcoin'] }
+        {
+            id: 'doom', title: 'DOOM',
+            keys: [...'iddqd'], color: '#e65b35',
+            game: 'https://ceyo0134.github.io/doom-web/',
+            credit: 'DOOM shareware / doomgeneric web port',
+            source: 'https://github.com/ceyo0134/doom-web'
+        },
+        {
+            id: 'mario', title: 'Super Mario',
+            keys: [...'mario'], color: '#ff574f', art: 'mushroom',
+            alt: 'A startled red mushroom springs out of a brick block.',
+            sound: [[180, 360], [360, 540], [540, 900]], wave: 'square'
+        },
+        {
+            id: 'pacman', title: 'Pac-Man',
+            keys: [...'waka'], color: '#ffe259',
+            game: 'https://pacman.platzh1rsch.ch/',
+            credit: 'pacman-canvas / Platzh1rsch (CC0)',
+            source: 'https://github.com/platzhersh/pacman-canvas'
+        },
+        {
+            id: 'tetris', title: 'Tetris',
+            keys: [...'tetris'], color: '#68e5f5',
+            game: 'https://dionyziz.com/graphics/canvas-tetris/',
+            credit: 'Canvas Tetris / Dionysis Zindros (MIT)',
+            source: 'https://github.com/dionyziz/canvas-tetris'
+        },
+        {
+            id: 'sonic', title: 'Sonic the Hedgehog',
+            keys: [...'sonic'], color: '#64a2ff', art: 'rings',
+            alt: 'Golden rings scatter around a blue hedgehog with wide eyes.',
+            sound: [[1480, 2093], [2093, 2960], [1480, 2960]], wave: 'sine'
+        },
+        {
+            id: 'zelda', title: 'The Legend of Zelda',
+            keys: [...'zelda'], color: '#8ae5ae', art: 'sword',
+            alt: 'A sword rises from a stone beneath three glowing golden triangles.',
+            sound: [[330, 330], [440, 440], [554, 554], [880, 880]], wave: 'triangle'
+        },
+        {
+            id: 'street-fighter', title: 'Street Fighter II',
+            keys: [...'hadouken'], color: '#60eaff', art: 'energy',
+            alt: 'A martial artist in a white gi launches a bright blue energy blast.',
+            sound: [[110, 220], [220, 880], [880, 80]], wave: 'sawtooth'
+        },
+        {
+            id: 'mortal-kombat', title: 'Mortal Kombat',
+            keys: [...'finishhim'], color: '#ffc15e', art: 'scorpion',
+            alt: 'A yellow-masked fighter throws a chained spear toward the viewer.',
+            sound: [[1000, 120], [140, 65], [65, 40]], wave: 'sawtooth'
+        },
+        {
+            id: 'space-invaders', title: 'Space Invaders',
+            keys: [...'insertcoin'], color: '#a5f26c',
+            game: 'https://dwmkerr.github.io/spaceinvaders/',
+            credit: 'Space Invaders / Dave Kerr (MIT)',
+            source: 'https://github.com/dwmkerr/spaceinvaders'
+        }
     ];
 
     let found = [];
@@ -25,219 +73,252 @@
         if (Array.isArray(saved)) {
             found = [...new Set(saved.filter(id => eggs.some(egg => egg.id === id)))];
         }
-    } catch {}
+    } catch (error) {
+        console.warn('Easter egg progress could not be read.', error);
+    }
 
     const style = document.createElement('style');
     style.textContent = `
-        #easter-egg-count {
-            position: fixed;
-            right: 12px;
-            bottom: 12px;
-            z-index: 10000;
-            padding: 10px 12px;
-            border: 2px solid #00ffff;
-            background: #120024;
-            color: #fff;
-            font: 10px/1.5 'Press Start 2P', monospace;
-            box-shadow: 0 0 12px #00ffff;
-        }
-        #easter-egg-count a { color: #ffeb3b; }
-        #easter-egg-hints-toggle {
-            margin-left: 8px;
-            border: 1px outset #fff;
-            padding: 4px 6px;
-            background: #c0c0c0;
-            color: #000;
-            font: inherit;
-            cursor: pointer;
-        }
-        #easter-egg-hints {
-            position: fixed;
-            right: 12px;
-            bottom: 58px;
-            z-index: 10000;
-            display: none;
-            width: min(390px, calc(100vw - 48px));
-            max-height: 60vh;
-            overflow-y: auto;
-            padding: 12px;
-            border: 2px solid #ff0066;
-            background: #120024;
-            color: #fff;
-            font: 9px/1.7 'Press Start 2P', monospace;
-            box-shadow: 0 0 12px #ff0066;
-        }
-        #easter-egg-hints p { margin: 0 0 8px; }
-        #easter-egg-hints code { color: #ffeb3b; }
-        #easter-egg-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 10001;
-            display: grid;
-            place-items: center;
-            padding: 20px;
-            background: rgba(0, 0, 0, .8);
-        }
+        #easter-egg-dialog, #easter-egg-dialog * { box-sizing: border-box; }
         #easter-egg-dialog {
-            width: min(460px, 100%);
-            padding: 24px;
-            border: 4px solid #00ffff;
-            background: #120024;
+            --egg-color: #00ffff;
+            box-sizing: border-box;
+            width: min(1000px, calc(100vw - 24px));
+            max-height: calc(100dvh - 24px);
+            padding: 18px;
+            border: 2px solid var(--egg-color);
+            background: #100e19;
             color: #fff;
-            text-align: center;
-            box-shadow: 0 0 24px #ff0066;
-            font: 12px/1.8 'Press Start 2P', monospace;
+            text-align: left;
+            box-shadow: 0 0 32px #000;
+            font: 14px/1.6 monospace;
+            overscroll-behavior: contain;
         }
-        #easter-egg-dialog h2 { color: #ffeb3b; font: inherit; }
-        #easter-egg-dialog p { font: inherit; }
+        #easter-egg-dialog::backdrop { background: rgba(0, 0, 0, .88); }
+        #easter-egg-dialog header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        #easter-egg-dialog h2 { margin: 0; color: var(--egg-color); font-size: 20px; }
+        #easter-egg-dialog button, #easter-egg-dialog a { font: inherit; }
         #easter-egg-dialog button {
-            margin-top: 12px;
-            padding: 10px 14px;
-            border: 2px outset #fff;
-            background: #c0c0c0;
-            color: #000;
-            font: inherit;
+            padding: 8px 14px;
+            border: 1px solid var(--egg-color);
+            background: #201d2b;
+            color: #fff;
             cursor: pointer;
         }
-        @media (max-width: 600px) {
-            #easter-egg-count { font-size: 8px; }
-            #easter-egg-dialog { font-size: 10px; }
+        #easter-egg-dialog :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        #easter-egg-dialog a {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--egg-color);
+        }
+        #easter-egg-dialog iframe {
+            display: block;
+            width: 100%;
+            height: min(66dvh, 700px);
+            min-height: 260px;
+            border: 0;
+            background: #000;
+        }
+        #easter-egg-dialog .egg-art {
+            display: block;
+            width: 100%;
+            max-height: 60dvh;
+            margin: 0;
+            border: 0;
+            object-fit: contain;
+            animation: egg-reveal .4s ease-out;
+        }
+        #easter-egg-dialog .egg-status { margin: 12px 0; }
+        #easter-egg-dialog footer { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+        @keyframes egg-reveal {
+            from { opacity: 0; transform: scale(.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #easter-egg-dialog .egg-art { animation: none; }
         }
     `;
     document.head.appendChild(style);
 
-    const counter = document.createElement('div');
-    counter.id = 'easter-egg-count';
-    counter.setAttribute('role', 'status');
-    counter.setAttribute('aria-live', 'polite');
-    document.body.appendChild(counter);
+    let activeDialog;
+    let audio;
+    const stopSound = () => {
+        const current = audio;
+        audio = undefined;
+        if (current) current.close().catch(error => console.warn('Could not close Easter egg audio.', error));
+    };
 
-    const counterText = document.createElement('span');
-    counter.appendChild(counterText);
-    const hintButton = document.createElement('button');
-    hintButton.id = 'easter-egg-hints-toggle';
-    hintButton.type = 'button';
-    hintButton.textContent = 'Show codes';
-    hintButton.setAttribute('aria-expanded', 'false');
-    hintButton.setAttribute('aria-controls', 'easter-egg-hints');
-    counter.appendChild(hintButton);
-
-    const hints = document.createElement('aside');
-    hints.id = 'easter-egg-hints';
-    hints.setAttribute('aria-label', 'Easter egg keyboard codes');
-    const hintIntro = document.createElement('p');
-    hintIntro.textContent = 'Type a code anywhere on the page (not in a form field):';
-    hints.appendChild(hintIntro);
-    eggs.forEach(egg => {
-        const row = document.createElement('p');
-        const code = document.createElement('code');
-        code.textContent = egg.keys.map(key => key.startsWith('Arrow') ? key.replace('Arrow', '') : key).join(' ');
-        row.textContent = `${egg.title}: `;
-        row.appendChild(code);
-        hints.appendChild(row);
-    });
-    document.body.appendChild(hints);
-    hintButton.addEventListener('click', () => {
-        const expanded = hintButton.getAttribute('aria-expanded') === 'true';
-        hintButton.setAttribute('aria-expanded', String(!expanded));
-        hintButton.textContent = expanded ? 'Show codes' : 'Hide codes';
-        hints.style.display = expanded ? 'none' : 'block';
-    });
-
-    const updateCounter = () => {
-        counterText.textContent = `Secrets found: ${found.length}/${eggs.length}`;
-        if (found.length === eggs.length) {
-            const prizeLink = document.createElement('a');
-            prizeLink.href = 'all-secrets.html';
-            prizeLink.textContent = ' View your prize!';
-            counter.appendChild(prizeLink);
+    const playSound = async (egg, status) => {
+        stopSound();
+        let context;
+        try {
+            context = new AudioContext();
+            audio = context;
+            await context.resume();
+            if (audio !== context || !activeDialog?.open) return;
+            if (context.state !== 'running') throw new Error('Audio playback was blocked by the browser.');
+            egg.sound.forEach(([start, end], index) => {
+                const time = context.currentTime + index * .14;
+                const oscillator = context.createOscillator();
+                const gain = context.createGain();
+                oscillator.type = egg.wave;
+                oscillator.frequency.setValueAtTime(start, time);
+                oscillator.frequency.exponentialRampToValueAtTime(end, time + .22);
+                gain.gain.setValueAtTime(0, time);
+                gain.gain.linearRampToValueAtTime(.055, time + .01);
+                gain.gain.exponentialRampToValueAtTime(.001, time + .25);
+                oscillator.connect(gain).connect(context.destination);
+                oscillator.start(time);
+                oscillator.stop(time + .26);
+            });
+            status.textContent = '';
+        } catch (error) {
+            if (context && audio !== context) return;
+            console.warn('Easter egg sound could not play.', error);
+            status.textContent = 'Sound could not play. Use Replay sound to try again.';
+            stopSound();
         }
     };
 
-    const closeDialog = () => document.getElementById('easter-egg-overlay')?.remove();
+    const link = (text, href) => {
+        const anchor = document.createElement('a');
+        anchor.textContent = text;
+        anchor.href = href;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        return anchor;
+    };
 
-    const showDialog = (title, message, count) => {
-        closeDialog();
-        const overlay = document.createElement('div');
-        overlay.id = 'easter-egg-overlay';
-        overlay.addEventListener('click', event => {
-            if (event.target === overlay) closeDialog();
-        });
-
-        const dialog = document.createElement('section');
+    const showEvent = egg => {
+        const previousFocus = document.activeElement;
+        const previousOverflow = document.body.style.overflow;
+        const dialog = document.createElement('dialog');
+        activeDialog = dialog;
         dialog.id = 'easter-egg-dialog';
-        dialog.setAttribute('role', 'dialog');
-        dialog.setAttribute('aria-modal', 'true');
+        dialog.style.setProperty('--egg-color', egg.color);
         dialog.setAttribute('aria-labelledby', 'easter-egg-title');
-
+        const header = document.createElement('header');
         const heading = document.createElement('h2');
         heading.id = 'easter-egg-title';
-        heading.textContent = title;
-        const description = document.createElement('p');
-        description.textContent = message;
-        const total = document.createElement('p');
-        total.textContent = `Secrets found: ${count}/${eggs.length}`;
-        const closeButton = document.createElement('button');
-        closeButton.type = 'button';
-        closeButton.textContent = 'Continue';
-        closeButton.addEventListener('click', closeDialog);
+        heading.textContent = egg.title;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.textContent = 'Close';
+        close.autofocus = true;
+        const closeDialog = () => {
+            if (!dialog.isConnected) return;
+            dialog.close();
+            dialog.remove();
+            stopSound();
+            activeDialog = undefined;
+            document.body.style.overflow = previousOverflow;
+            if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+        };
+        close.addEventListener('click', closeDialog);
+        dialog.addEventListener('cancel', event => {
+            event.preventDefault();
+            closeDialog();
+        });
+        header.append(heading, close);
+        dialog.appendChild(header);
+        const footer = document.createElement('footer');
+        const status = document.createElement('p');
+        status.className = 'egg-status';
+        status.setAttribute('role', 'status');
 
-        dialog.append(heading, description, total, closeButton);
-        overlay.appendChild(dialog);
-        document.body.appendChild(overlay);
-        closeButton.focus();
+        if (egg.game) {
+            const frame = document.createElement('iframe');
+            frame.title = `${egg.title} browser game`;
+            frame.src = egg.game;
+            frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock');
+            frame.allow = 'autoplay; fullscreen; gamepad';
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = 'no-referrer';
+            const instructions = 'Click inside the game to use its controls. An internet connection is required. If the embed stays blank or shows an error, try Reload game.';
+            status.textContent = instructions;
+            frame.addEventListener('error', () => {
+                status.textContent = 'The embedded game is unavailable. Use Reload game to try again.';
+            });
+            const reload = document.createElement('button');
+            reload.type = 'button';
+            reload.textContent = 'Reload game';
+            reload.addEventListener('click', () => {
+                status.textContent = instructions;
+                frame.src = egg.game;
+            });
+            dialog.append(frame, status);
+            footer.append(reload, link(egg.credit, egg.source));
+        } else {
+            const art = document.createElement('img');
+            art.className = 'egg-art';
+            art.src = `easter-egg-art/${egg.art}.svg`;
+            art.alt = egg.alt;
+            art.addEventListener('error', () => {
+                status.textContent = 'The reaction image could not load.';
+            });
+            const replay = document.createElement('button');
+            replay.type = 'button';
+            replay.textContent = 'Replay sound';
+            replay.addEventListener('click', () => playSound(egg, status));
+            dialog.append(art, status);
+            footer.appendChild(replay);
+            if (egg.id === 'konami') {
+                const secret = document.createElement('a');
+                secret.href = 'secret.html';
+                secret.textContent = 'Secret room';
+                footer.appendChild(secret);
+            }
+        }
+        if (found.length === eggs.length) {
+            const prize = document.createElement('a');
+            prize.href = 'all-secrets.html';
+            prize.textContent = 'All secrets found';
+            footer.appendChild(prize);
+        }
+        dialog.appendChild(footer);
+        dialog.addEventListener('close', closeDialog, { once: true });
+        document.body.appendChild(dialog);
+        document.body.style.overflow = 'hidden';
+        dialog.showModal();
+        if (egg.sound) playSound(egg, status);
     };
 
     const foundEgg = egg => {
-        if (found.includes(egg.id)) return;
-        found.push(egg.id);
-        try {
-            localStorage.setItem(storageKey, JSON.stringify(found));
-        } catch {}
-        updateCounter();
-
-        if (found.length === eggs.length) {
-            showDialog('All secrets found!', 'You discovered every retro gaming Easter egg. Congratulations!', found.length);
-            window.setTimeout(() => {
-                window.location.href = 'all-secrets.html';
-            }, 1800);
-            return;
+        if (!found.includes(egg.id)) {
+            found.push(egg.id);
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(found));
+            } catch (error) {
+                console.warn('Easter egg progress could not be saved.', error);
+            }
         }
-
-        if (egg.page) {
-            window.location.href = egg.page;
-            return;
-        }
-
-        showDialog(egg.title, egg.message, found.length);
+        showEvent(egg);
     };
 
-    const progress = new Map(eggs.map(egg => [egg.id, 0]));
+    const recentKeys = [];
+    const longestCode = Math.max(...eggs.map(egg => egg.keys.length));
     document.addEventListener('keydown', event => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+        if (activeDialog?.open || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
         if (event.target instanceof HTMLElement &&
             (event.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))) return;
-        if (document.getElementById('easter-egg-overlay') && event.key === 'Escape') {
-            closeDialog();
-            return;
-        }
-
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        recentKeys.push(key);
+        if (recentKeys.length > longestCode) recentKeys.shift();
         for (const egg of eggs) {
-            if (found.includes(egg.id)) continue;
-            let position = progress.get(egg.id);
-            if (key === egg.keys[position]) {
-                position++;
-            } else {
-                position = key === egg.keys[0] ? 1 : 0;
-            }
-            progress.set(egg.id, position);
-            if (position === egg.keys.length) {
-                progress.set(egg.id, 0);
+            const start = recentKeys.length - egg.keys.length;
+            if (start >= 0 && egg.keys.every((part, index) => part === recentKeys[start + index])) {
+                recentKeys.length = 0;
                 foundEgg(egg);
+                break;
             }
         }
     });
-
-    updateCounter();
 })();
