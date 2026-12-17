@@ -158,6 +158,10 @@
 
     const playSound = async (egg, status) => {
         stopSound();
+        if (document.documentElement.dataset.sound === 'off') {
+            status.textContent = 'Easter egg sounds are disabled in site preferences.';
+            return;
+        }
         let context;
         try {
             context = new AudioContext();
@@ -302,6 +306,65 @@
         }
         showEvent(egg);
     };
+
+    const consoleDialog = document.createElement('dialog');
+    consoleDialog.id = 'dos-console';
+    consoleDialog.setAttribute('aria-labelledby', 'dos-console-title');
+    consoleDialog.innerHTML = '<header><h2 id="dos-console-title">MadSand DOS</h2>' +
+        '<button type="button" data-close>Close</button></header>' +
+        '<p>MadSand DOS [Version 1.0]<br>Type an Easter egg code, or HELP for commands.</p>' +
+        '<p id="dos-console-output" role="status"></p>' +
+        '<form><label for="dos-console-input">C:\\&gt;</label>' +
+        '<input id="dos-console-input" name="command" aria-label="DOS command" autocomplete="off" ' +
+        'autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100" autofocus>' +
+        '<button type="submit">Run</button></form>';
+    document.body.appendChild(consoleDialog);
+    const commandInput = consoleDialog.querySelector('input');
+    const output = consoleDialog.querySelector('[role="status"]');
+    consoleDialog.querySelector('[data-close]').addEventListener('click', () => consoleDialog.close());
+    consoleDialog.addEventListener('keydown', event => event.stopPropagation());
+    consoleDialog.querySelector('form').addEventListener('submit', event => {
+        event.preventDefault();
+        const command = commandInput.value.trim().toLowerCase();
+        commandInput.value = '';
+        if (!command) {
+            output.textContent = 'Enter a command. Type HELP for instructions.';
+        } else if (command === 'help') {
+            output.textContent = 'Enter a discovered Easter egg code to replay it.\n' +
+                'For the arrow-key secret, type KONAMI or UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT B A.\n' +
+                'PREFS opens site preferences. CLS clears this screen. EXIT closes DOS.';
+        } else if (command === 'cls' || command === 'clear') {
+            output.textContent = '';
+        } else if (command === 'exit') {
+            consoleDialog.close();
+        } else if (command === 'prefs' || command === 'preferences') {
+            consoleDialog.close();
+            document.dispatchEvent(new Event('open-site-preferences'));
+        } else {
+            const egg = eggs.find(entry => entry.keys.every(key => key.length === 1) &&
+                entry.keys.join('') === command) ||
+                (['konami', 'up up down down left right left right b a',
+                    'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a'].includes(command) ?
+                    eggs.find(entry => entry.id === 'konami') : undefined);
+            if (egg) {
+                consoleDialog.close();
+                foundEgg(egg);
+            } else {
+                output.textContent = `Bad command or file name: ${command}\nType HELP for instructions.`;
+            }
+        }
+    });
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element) || !event.target.closest('[data-open-console]')) return;
+        if (!consoleDialog.open) {
+            output.textContent = '';
+            consoleDialog.showModal();
+            commandInput.focus();
+        }
+    });
+    document.addEventListener('site-preferences-change', () => {
+        if (document.documentElement.dataset.sound === 'off') stopSound();
+    });
 
     const recentKeys = [];
     const longestCode = Math.max(...eggs.map(egg => egg.keys.length));

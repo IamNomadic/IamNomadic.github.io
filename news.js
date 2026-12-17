@@ -1,6 +1,7 @@
 (() => {
     const interval = 5000;
-    const wideScreen = window.matchMedia('(min-width: 1000px)');
+    const wideScreen = window.matchMedia('(min-width: 1280px)');
+    const sidebar = () => wideScreen.matches && !document.querySelector('.fullscreen-window');
     const archive = document.querySelector('[data-news-archive]');
     let posts = [];
     let widget;
@@ -40,9 +41,9 @@
     };
 
     const renderRotation = () => {
-        widget.classList.toggle('news-is-hidden', !wideScreen.matches && !visible);
+        widget.classList.toggle('news-is-hidden', !sidebar() && !visible);
         [...list.children].forEach((item, position) => {
-            item.hidden = !wideScreen.matches && position !== index;
+            item.hidden = !sidebar() && position !== index;
         });
         pauseButton.textContent = paused ? 'Resume' : 'Pause';
         pauseButton.setAttribute('aria-label', paused ? 'Resume news rotation' : 'Pause news rotation');
@@ -51,8 +52,9 @@
     const schedule = () => {
         window.clearTimeout(timer);
         if (!widget || !list) return;
+        if (document.documentElement.dataset.news === 'off') return;
         const focused = widget.contains(document.activeElement);
-        if (wideScreen.matches || paused || hovered || focused || articleDialog || document.hidden) {
+        if (sidebar() || paused || hovered || focused || articleDialog || document.hidden) {
             visible = true;
             renderRotation();
             return;
@@ -249,5 +251,6 @@
         schedule();
     });
     document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('site-preferences-change', schedule);
     loadNews();
 })();
