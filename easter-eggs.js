@@ -122,10 +122,18 @@
         #easter-egg-dialog iframe {
             display: block;
             width: 100%;
-            height: min(66dvh, 700px);
-            min-height: 260px;
+            flex: 1 1 0;
+            min-height: 0;
             border: 0;
             background: #000;
+        }
+        #easter-egg-dialog.game-dialog[open] {
+            display: flex;
+            flex-direction: column;
+            width: calc(100vw - 24px);
+            max-width: none;
+            height: calc(100dvh - 24px);
+            overflow: hidden;
         }
         #easter-egg-dialog .egg-art {
             display: block;
@@ -216,7 +224,7 @@
         const close = document.createElement('button');
         close.type = 'button';
         close.textContent = 'Close';
-        close.autofocus = true;
+        close.autofocus = !egg.game;
         const closeDialog = () => {
             if (!dialog.isConnected) return;
             dialog.close();
@@ -229,8 +237,9 @@
         close.addEventListener('click', closeDialog);
         dialog.addEventListener('cancel', event => {
             event.preventDefault();
-            closeDialog();
+            if (!egg.game) closeDialog();
         });
+        dialog.addEventListener('keydown', event => event.stopPropagation());
         header.append(heading, close);
         dialog.appendChild(header);
         const footer = document.createElement('footer');
@@ -239,6 +248,7 @@
         status.setAttribute('role', 'status');
 
         if (egg.game) {
+            dialog.classList.add('game-dialog');
             const frame = document.createElement('iframe');
             frame.title = `${egg.title} browser game`;
             frame.src = egg.game;
@@ -246,7 +256,7 @@
             frame.allow = 'autoplay; fullscreen; gamepad';
             frame.allowFullscreen = true;
             frame.referrerPolicy = 'no-referrer';
-            const instructions = 'Click inside the game to use its controls. An internet connection is required. If the embed stays blank or shows an error, try Reload game.';
+            const instructions = 'Click inside the game to play. Internet connection required.';
             status.textContent = instructions;
             frame.addEventListener('error', () => {
                 status.textContent = 'The embedded game is unavailable. Use Reload game to try again.';
@@ -257,6 +267,7 @@
             reload.addEventListener('click', () => {
                 status.textContent = instructions;
                 frame.src = egg.game;
+                frame.focus();
             });
             dialog.append(frame, status);
             footer.append(reload, link(egg.credit, egg.source));
@@ -292,6 +303,7 @@
         document.body.appendChild(dialog);
         document.body.style.overflow = 'hidden';
         dialog.showModal();
+        if (egg.game) dialog.querySelector('iframe').focus();
         if (egg.sound) playSound(egg, status);
     };
 
@@ -310,49 +322,92 @@
     const consoleDialog = document.createElement('dialog');
     consoleDialog.id = 'dos-console';
     consoleDialog.setAttribute('aria-labelledby', 'dos-console-title');
-    consoleDialog.innerHTML = '<header><h2 id="dos-console-title">MadSand DOS</h2>' +
+    consoleDialog.innerHTML = '<header><h2 id="dos-console-title">Terminal</h2>' +
         '<button type="button" data-close>Close</button></header>' +
-        '<p>MadSand DOS [Version 1.0]<br>Type an Easter egg code, or HELP for commands.</p>' +
-        '<p id="dos-console-output" role="status"></p>' +
-        '<form><label for="dos-console-input">C:\\&gt;</label>' +
-        '<input id="dos-console-input" name="command" aria-label="DOS command" autocomplete="off" ' +
-        'autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100" autofocus>' +
-        '<button type="submit">Run</button></form>';
+        '<div class="console-screen"><div id="dos-console-output" role="log" aria-live="polite"></div>' +
+        '<form><label for="dos-console-input"></label>' +
+        '<input id="dos-console-input" name="command" aria-label="Terminal command" autocomplete="off" ' +
+        'autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100" autofocus></form></div>';
     document.body.appendChild(consoleDialog);
     const commandInput = consoleDialog.querySelector('input');
-    const output = consoleDialog.querySelector('[role="status"]');
+    const output = consoleDialog.querySelector('#dos-console-output');
+    const prompt = consoleDialog.querySelector('label');
+    const screen = consoleDialog.querySelector('.console-screen');
+    const home = '/home/visitor';
+    const pages = {
+        home: 'index.html', games: 'games.html', minecraft: 'minecraft.html',
+        youtube: 'youtube.html', news: 'news.html', socials: 'socials.html',
+        'support-me': 'support.html', friends: 'friends.html'
+    };
+    let directory = home;
+    const updatePrompt = () => {
+        prompt.textContent = `visitor@debian:${directory === home ? '~' : directory}$`;
+    };
+    const resolvePath = path => {
+        const parts = (path.startsWith('/') ? [] : directory.split('/').filter(Boolean));
+        for (const part of path.split('/')) {
+            if (!part || part === '.') continue;
+            if (part === '..') parts.pop();
+            else parts.push(part);
+        }
+        return '/' + parts.join('/');
+    };
+    updatePrompt();
     consoleDialog.querySelector('[data-close]').addEventListener('click', () => consoleDialog.close());
     consoleDialog.addEventListener('keydown', event => event.stopPropagation());
     consoleDialog.querySelector('form').addEventListener('submit', event => {
         event.preventDefault();
-        const command = commandInput.value.trim().toLowerCase();
+        const command = commandInput.value.trim();
         commandInput.value = '';
+        output.append(document.createTextNode(`${prompt.textContent} ${command}\n`));
+        const [name, ...args] = command.split(/\s+/);
+        const argument = args.join(' ');
+        let result = '';
         if (!command) {
-            output.textContent = 'Enter a command. Type HELP for instructions.';
-        } else if (command === 'help') {
-            output.textContent = 'Enter a discovered Easter egg code to replay it.\n' +
-                'For the arrow-key secret, type KONAMI or UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT B A.\n' +
-                'PREFS opens site preferences. CLS clears this screen. EXIT closes DOS.';
-        } else if (command === 'cls' || command === 'clear') {
+            screen.scrollTop = screen.scrollHeight;
+            return;
+        }
+        if (command === 'help') {
+            result = 'Commands: ls, cd [directory], pwd, clear, prefs, exit';
+        } else if (command === 'clear' || command === 'cls') {
             output.textContent = '';
         } else if (command === 'exit') {
             consoleDialog.close();
         } else if (command === 'prefs' || command === 'preferences') {
             consoleDialog.close();
             document.dispatchEvent(new Event('open-site-preferences'));
+        } else if (command === 'pwd') {
+            result = directory;
+        } else if (command === 'ls') {
+            result = directory === home ? Object.keys(pages).join('  ') :
+                directory === '/home' ? 'visitor' : 'home';
+        } else if (name === 'cd') {
+            const path = !argument || argument === '~' ? home :
+                resolvePath(argument.startsWith('~/') ? `${home}/${argument.slice(2)}` : argument);
+            const page = path.startsWith(`${home}/`) ? path.slice(home.length + 1) : '';
+            if (Object.hasOwn(pages, page)) {
+                window.location.href = pages[page];
+            } else if ([home, '/home', '/'].includes(path)) {
+                directory = path;
+                updatePrompt();
+            } else {
+                result = `bash: cd: ${argument}: No such file or directory`;
+            }
         } else {
             const egg = eggs.find(entry => entry.keys.every(key => key.length === 1) &&
-                entry.keys.join('') === command) ||
+                entry.keys.join('') === command.toLowerCase()) ||
                 (['konami', 'up up down down left right left right b a',
-                    'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a'].includes(command) ?
+                    'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a'].includes(command.toLowerCase()) ?
                     eggs.find(entry => entry.id === 'konami') : undefined);
             if (egg) {
                 consoleDialog.close();
                 foundEgg(egg);
             } else {
-                output.textContent = `Bad command or file name: ${command}\nType HELP for instructions.`;
+                result = `bash: ${name}: command not found`;
             }
         }
+        if (result) output.append(document.createTextNode(`${result}\n`));
+        screen.scrollTop = screen.scrollHeight;
     });
     document.addEventListener('click', event => {
         if (!(event.target instanceof Element) || !event.target.closest('[data-open-console]')) return;

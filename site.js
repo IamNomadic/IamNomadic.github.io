@@ -38,8 +38,7 @@
         button.type = 'button';
         button.className = 'site-console-button';
         button.dataset.openConsole = '';
-        button.textContent = '>_';
-        button.setAttribute('aria-label', 'Open DOS console');
+        button.setAttribute('aria-label', 'Open console');
         button.setAttribute('aria-haspopup', 'dialog');
         return button;
     };
