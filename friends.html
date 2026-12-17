@@ -253,21 +253,6 @@
         </div>
     </div>
 
-    <script>
-        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-        let currentPosition = 0;
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === konamiCode[currentPosition]) {
-                currentPosition++;
-                if (currentPosition === konamiCode.length) {
-                    window.location.href = 'secret.html';
-                    currentPosition = 0;
-                }
-            } else {
-                currentPosition = 0;
-            }
-        });
-    </script>
+    <script src="easter-eggs.js"></script>
 </body>
 </html>
