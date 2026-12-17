@@ -4,3 +4,20 @@ MadSandGames website
 The ChunkLands and PermaFrost play pages expect their web builds at `chunklands-web/index.html` and `permafrost-web/index.html`, with each build's assets alongside its index.
 
 The YouTube page reads `latest-video.json`, updated daily from the channel's YouTube feed by the **Update latest YouTube video** GitHub Actions workflow. The workflow can also be run manually, or the file refreshed locally with `python scripts/update-latest-video.py`. The workflow needs Actions enabled and permission to write repository contents.
+
+The Socials tab (`socials.html`) collects confirmed MadSandGames social, community, support and Steam links. Add new profiles or game pages to its link lists; omit unconfirmed URLs. The news widget uses fixed positioning on both mobile and desktop, keeping it visible as the page scrolls.
+
+## Publishing news
+
+1. Copy `news/welcome-to-madsandgames-news.html` to `news/your-post-slug.html`. Replace the title, description, date and content inside `<article>`. Keep the `../news.css` stylesheet link; relative images resolve from the article's folder.
+2. Add an entry to `news/posts.json` with `slug` (the filename without `.html`), `title`, `date` (`YYYY-MM-DD`) and `summary`. Slugs must be unique lowercase words separated by hyphens. Publish both files together through the usual GitHub Pages deployment.
+
+The News tab lists every post newest-first (index order breaks same-date ties). Headlines open an accessible article dialog over the current page, without navigating or restarting an embedded game. Articles are sandboxed HTML pages; scripts, forms and popups are disabled.
+
+At widths of 1000px and above, the shared `news.js` / `news.css` widget is a scrollable sidebar with all posts. Below 1000px, only the three newest posts rotate: five seconds visible, five seconds hidden, then the next headline fades in. Space stays reserved so the page does not jump or get covered. Rotation pauses on mouse hover, keyboard focus, article reading or a hidden browser tab; a Pause/Resume control is also available. Reduced-motion preferences disable fading. An empty index hides the widget; failed requests show an explicit retry control.
+
+Keyboard easter eggs are handled by `easter-eggs.js`, without a visible code list or counter. Discoveries are saved locally, but each event can be replayed. Finding every egg adds a link to the completion page without interrupting the final event.
+
+DOOM uses the third-party hosted shareware doomgeneric port by ceyo0134; Pac-Man uses Platzh1rsch's pacman-canvas (CC0); Tetris uses Dionysis Zindros's Canvas Tetris (MIT); Space Invaders uses Dave Kerr's JavaScript version (MIT). Games run only in sandboxed embedded frames: there are no external-play links or game redirects. They require internet access and include reload controls and source attribution. Their availability and embedding policies are controlled by their hosts; no commercial ROMs or game assets are bundled.
+
+The other events use original, unofficial SVG fan art in `easter-egg-art/` and distinct Web Audio effects synthesized on discovery, not sampled game audio. Their dialogs include a sound replay control and respect reduced-motion preferences. Character and game rights remain with their respective owners.
