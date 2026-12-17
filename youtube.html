@@ -434,20 +434,6 @@
             document.getElementById('video-status').append(' (Could not check for newer uploads.)');
         });
 
-    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let currentPosition = 0;
-    document.addEventListener('keydown', (e) => {
-        if (e.key === konamiCode[currentPosition]) {
-            currentPosition++;
-            if (currentPosition === konamiCode.length) {
-                window.location.href = 'secret.html';
-                currentPosition = 0;
-            }
-        } else {
-            currentPosition = 0;
-        }
-    });
-
     const modal = document.getElementById("imageModal");
     const modalImg = document.getElementById("modalImg");
     const span = document.getElementsByClassName("close")[0];
@@ -465,6 +451,7 @@
         span.onclick = function() { modal.style.display = "none"; }
         modal.onclick = function(e) { if (e.target !== modalImg) modal.style.display = "none"; }
     }</script>
+    <script src="easter-eggs.js"></script>
 
 </body>
 </html>
