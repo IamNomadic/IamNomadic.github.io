@@ -1,3 +1,5 @@
+@import url('site.css');
+
 #news-widget, #news-widget *, #news-article-dialog, #news-article-dialog *,
 .news-page, .news-page * {
     box-sizing: border-box;
@@ -6,7 +8,7 @@
 #news-widget {
     position: fixed;
     z-index: 9000;
-    top: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
     left: 12px;
     right: 12px;
     height: 128px;
@@ -23,12 +25,6 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-}
-
-body.has-news { padding-top: 156px; }
-body.has-news .fullscreen-window {
-    top: 156px;
-    height: calc(98dvh - 156px);
 }
 
 #news-widget header, #news-article-dialog header {
@@ -132,14 +128,13 @@ body.has-news .fullscreen-window {
 .news-page .news-list p { margin-bottom: 0; }
 .news-page img { max-width: 100%; height: auto; }
 
-@media (min-width: 1000px) {
-    body.has-news { padding-top: 20px; padding-right: 310px; }
-    body.has-news .fullscreen-window { top: 2vh; width: calc(96vw - 300px); height: 96vh; }
+@media (min-width: 1280px) {
     #news-widget {
         top: 20px;
+        bottom: auto;
         left: auto;
-        right: 16px;
-        width: 270px;
+        right: 12px;
+        width: calc((100vw - 808px) / 2 - 24px);
         height: auto;
         max-height: calc(100dvh - 40px);
         display: flex;
@@ -154,7 +149,20 @@ body.has-news .fullscreen-window {
     #news-widget .news-list li { padding: 12px 0; border-bottom: 1px solid #594273; }
     #news-widget .news-list a { display: block; overflow: visible; }
     #news-widget .news-list p { display: block; margin: 8px 0 0; font: inherit; }
+    #news-widget header { flex-wrap: wrap; }
 }
+
+/* Maximized games have no spare sidebar space; keep their news at the bottom. */
+body:has(.fullscreen-window) #news-widget {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    height: 128px;
+}
+body:has(.fullscreen-window) #news-widget .news-list p { display: none; }
+body:has(.fullscreen-window) #news-widget header button { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
     #news-widget { transition: none; }
