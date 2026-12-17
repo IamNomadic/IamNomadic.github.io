@@ -42,6 +42,33 @@
             box-shadow: 0 0 12px #00ffff;
         }
         #easter-egg-count a { color: #ffeb3b; }
+        #easter-egg-hints-toggle {
+            margin-left: 8px;
+            border: 1px outset #fff;
+            padding: 4px 6px;
+            background: #c0c0c0;
+            color: #000;
+            font: inherit;
+            cursor: pointer;
+        }
+        #easter-egg-hints {
+            position: fixed;
+            right: 12px;
+            bottom: 58px;
+            z-index: 10000;
+            display: none;
+            width: min(390px, calc(100vw - 48px));
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 12px;
+            border: 2px solid #ff0066;
+            background: #120024;
+            color: #fff;
+            font: 9px/1.7 'Press Start 2P', monospace;
+            box-shadow: 0 0 12px #ff0066;
+        }
+        #easter-egg-hints p { margin: 0 0 8px; }
+        #easter-egg-hints code { color: #ffeb3b; }
         #easter-egg-overlay {
             position: fixed;
             inset: 0;
@@ -85,8 +112,40 @@
     counter.setAttribute('aria-live', 'polite');
     document.body.appendChild(counter);
 
+    const counterText = document.createElement('span');
+    counter.appendChild(counterText);
+    const hintButton = document.createElement('button');
+    hintButton.id = 'easter-egg-hints-toggle';
+    hintButton.type = 'button';
+    hintButton.textContent = 'Show codes';
+    hintButton.setAttribute('aria-expanded', 'false');
+    hintButton.setAttribute('aria-controls', 'easter-egg-hints');
+    counter.appendChild(hintButton);
+
+    const hints = document.createElement('aside');
+    hints.id = 'easter-egg-hints';
+    hints.setAttribute('aria-label', 'Easter egg keyboard codes');
+    const hintIntro = document.createElement('p');
+    hintIntro.textContent = 'Type a code anywhere on the page (not in a form field):';
+    hints.appendChild(hintIntro);
+    eggs.forEach(egg => {
+        const row = document.createElement('p');
+        const code = document.createElement('code');
+        code.textContent = egg.keys.map(key => key.startsWith('Arrow') ? key.replace('Arrow', '') : key).join(' ');
+        row.textContent = `${egg.title}: `;
+        row.appendChild(code);
+        hints.appendChild(row);
+    });
+    document.body.appendChild(hints);
+    hintButton.addEventListener('click', () => {
+        const expanded = hintButton.getAttribute('aria-expanded') === 'true';
+        hintButton.setAttribute('aria-expanded', String(!expanded));
+        hintButton.textContent = expanded ? 'Show codes' : 'Hide codes';
+        hints.style.display = expanded ? 'none' : 'block';
+    });
+
     const updateCounter = () => {
-        counter.textContent = `Secrets found: ${found.length}/${eggs.length}`;
+        counterText.textContent = `Secrets found: ${found.length}/${eggs.length}`;
         if (found.length === eggs.length) {
             const prizeLink = document.createElement('a');
             prizeLink.href = 'all-secrets.html';
