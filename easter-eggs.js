@@ -4,6 +4,9 @@
         {
             id: 'konami', title: 'Konami',
             keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'],
+            game: 'https://denodell.github.io/frogger/',
+            credit: 'Frogger in Canvas / Den Odell',
+            source: 'https://github.com/denodell/frogger',
             color: '#ff537d', sound: [[392, 523], [523, 784], [784, 1047]], wave: 'square'
         },
         {
@@ -16,7 +19,9 @@
         {
             id: 'mario', title: 'Super Mario',
             keys: [...'mario'], color: '#ff574f',
-            sound: [[180, 360], [360, 540], [540, 900]], wave: 'square'
+            game: 'https://pablogozalvez.github.io/Super-Mario-Phaser/',
+            credit: 'Super Mario Phaser / Pablo Gozalvez',
+            source: 'https://github.com/pablogozalvez/Super-Mario-Phaser'
         },
         {
             id: 'pacman', title: 'Pac-Man',
@@ -35,22 +40,30 @@
         {
             id: 'sonic', title: 'Sonic the Hedgehog',
             keys: [...'sonic'], color: '#64a2ff',
-            sound: [[1480, 2093], [2093, 2960], [1480, 2960]], wave: 'sine'
+            game: 'https://coreh-deprecated.github.io/WebSonic/',
+            credit: 'WebSonic / coreh',
+            source: 'https://github.com/coreh-deprecated/WebSonic'
         },
         {
             id: 'zelda', title: 'The Legend of Zelda',
             keys: [...'zelda'], color: '#8ae5ae',
-            sound: [[330, 330], [440, 440], [554, 554], [880, 880]], wave: 'triangle'
+            game: 'https://killedbyapixel.github.io/BounceBack/',
+            credit: 'Bounce Back (Zelda-inspired) / Frank Force',
+            source: 'https://github.com/KilledByAPixel/BounceBack'
         },
         {
             id: 'street-fighter', title: 'Street Fighter II',
             keys: [...'hadouken'], color: '#60eaff',
-            sound: [[110, 220], [220, 880], [880, 80]], wave: 'sawtooth'
+            game: 'https://iuritorres.github.io/street-fighter-2-javascript/',
+            credit: 'Street Fighter 2 JavaScript / Iuri Torres',
+            source: 'https://github.com/iuritorres/street-fighter-2-javascript'
         },
         {
             id: 'mortal-kombat', title: 'Mortal Kombat',
             keys: [...'finishhim'], color: '#ffc15e',
-            sound: [[1000, 120], [140, 65], [65, 40]], wave: 'sawtooth'
+            game: 'https://simonsablowski.github.io/beatemup/',
+            credit: "Beat 'em up! / Simon Sablowski",
+            source: 'https://github.com/simonsablowski/beatemup'
         },
         {
             id: 'space-invaders', title: 'Space Invaders',
@@ -58,6 +71,18 @@
             game: 'https://dwmkerr.github.io/spaceinvaders/',
             credit: 'Space Invaders / Dave Kerr (MIT)',
             source: 'https://github.com/dwmkerr/spaceinvaders'
+        },
+        {
+            id: 'wellbound', title: 'WellBound',
+            keys: [...'wellbound'], localGame: 'play-wellbound.html', bonus: true
+        },
+        {
+            id: 'permafrost', title: 'PermaFrost',
+            keys: [...'permafrost'], localGame: 'play-permafrost.html', bonus: true
+        },
+        {
+            id: 'chunklands', title: 'ChunkLands',
+            keys: [...'chunklands'], localGame: 'play-chunklands.html', bonus: true
         }
     ];
 
@@ -224,6 +249,7 @@
         const status = document.createElement('p');
         status.className = 'egg-status';
         status.setAttribute('role', 'status');
+        let soundStatus = status;
 
         if (egg.game) {
             dialog.classList.add('game-dialog');
@@ -256,14 +282,23 @@
             replay.addEventListener('click', () => playSound(egg, status));
             dialog.appendChild(status);
             footer.appendChild(replay);
-            if (egg.id === 'konami') {
-                const secret = document.createElement('a');
-                secret.href = 'secret.html';
-                secret.textContent = 'Secret room';
-                footer.appendChild(secret);
-            }
         }
-        if (found.length === eggs.length) {
+        if (egg.id === 'konami') {
+            const secret = document.createElement('a');
+            secret.href = 'secret.html';
+            secret.textContent = 'Secret room';
+            footer.appendChild(secret);
+            soundStatus = document.createElement('p');
+            soundStatus.className = 'egg-status';
+            soundStatus.setAttribute('role', 'status');
+            dialog.appendChild(soundStatus);
+            const replay = document.createElement('button');
+            replay.type = 'button';
+            replay.textContent = 'Replay sound';
+            replay.addEventListener('click', () => playSound(egg, soundStatus));
+            footer.appendChild(replay);
+        }
+        if (eggs.filter(entry => !entry.bonus).every(entry => found.includes(entry.id))) {
             const prize = document.createElement('a');
             prize.href = 'all-secrets.html';
             prize.textContent = 'All secrets found';
@@ -275,7 +310,7 @@
         document.body.style.overflow = 'hidden';
         dialog.showModal();
         if (egg.game) dialog.querySelector('iframe').focus();
-        if (egg.sound) playSound(egg, status);
+        if (egg.sound) playSound(egg, soundStatus);
     };
 
     const foundEgg = egg => {
@@ -287,7 +322,8 @@
                 console.warn('Easter egg progress could not be saved.', error);
             }
         }
-        showEvent(egg);
+        if (egg.localGame) window.location.href = egg.localGame;
+        else showEvent(egg);
     };
 
     const consoleDialog = document.createElement('dialog');
@@ -308,7 +344,7 @@
     const pages = {
         home: 'index.html', games: 'games.html', minecraft: 'minecraft.html',
         youtube: 'youtube.html', news: 'news.html', socials: 'socials.html',
-        'support-me': 'support.html', friends: 'friends.html'
+        'support-me': 'support.html', friends: 'friends.html', 'report-bug': 'report-bug.html'
     };
     const secretDir = `${home}/secret`;
     const eggsDir = `${secretDir}/easter eggs`;

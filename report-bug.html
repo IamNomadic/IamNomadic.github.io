@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Report a bug with a MadSandGames game or service.">
+    <title>MadSandGames | Report a Bug</title>
+    <link rel="stylesheet" href="news.css">
+    <link rel="stylesheet" href="report-bug.css">
+</head>
+<body class="news-page">
+    <main>
+        <div class="title-bar">
+            <span>MadSandGames_Bug_Report</span>
+            <div class="title-bar-controls"></div>
+        </div>
+        <div class="content">
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="minecraft.html">Minecraft</a>
+                <a href="youtube.html">YouTube</a>
+                <a href="news.html">News</a>
+                <a href="socials.html">Socials</a>
+                <a href="support.html">Support Me!</a>
+                <a href="friends.html">Friends!</a>
+                <a href="report-bug.html" aria-current="page">Report a Bug</a>
+            </nav>
+            <h1>Report a Bug</h1>
+            <p>Tell me what happened and I'll take a look. This form prepares an email; you must send it from your own email app. Please don't include passwords or other sensitive information.</p>
+            <form id="bug-report" hidden>
+                <label for="service">Game or service</label>
+                <select id="service" name="service" required>
+                    <option value="">Choose one</option>
+                    <option>WellBound</option>
+                    <option>PermaFrost</option>
+                    <option>ChunkLands</option>
+                    <option>Minecraft server</option>
+                    <option>Website</option>
+                    <option>Other service</option>
+                </select>
+                <div id="other-service-field" hidden>
+                    <label for="other-service">Which service?</label>
+                    <input id="other-service" name="otherService" maxlength="100">
+                </div>
+                <label for="summary">Short summary</label>
+                <input id="summary" name="summary" maxlength="100" required>
+                <label for="steps">Steps to reproduce</label>
+                <textarea id="steps" name="steps" rows="5" maxlength="1200" required></textarea>
+                <label for="expected">What did you expect to happen?</label>
+                <textarea id="expected" name="expected" rows="3" maxlength="600" required></textarea>
+                <label for="actual">What happened instead?</label>
+                <textarea id="actual" name="actual" rows="3" maxlength="600" required></textarea>
+                <label for="environment">Device, operating system, browser or game version (optional)</label>
+                <input id="environment" name="environment" maxlength="200">
+                <button type="submit">Prepare email</button>
+            </form>
+            <section id="report-result" hidden aria-labelledby="report-result-title">
+                <h2 id="report-result-title">Your report is ready</h2>
+                <p>Open your email app and send the draft to madsandgames@yahoo.com. You can attach screenshots there. Sending is not automatic.</p>
+                <a id="report-email">Open email app</a>
+                <p>If your email app doesn't open, copy the report below into an email to madsandgames@yahoo.com.</p>
+                <label for="report-text">Report to copy</label>
+                <textarea id="report-text" rows="12" readonly></textarea>
+            </section>
+            <noscript><p>JavaScript is required to prepare the report. You can email <a href="mailto:madsandgames@yahoo.com">madsandgames@yahoo.com</a> directly instead.</p></noscript>
+        </div>
+    </main>
+    <script src="site.js"></script>
+    <script src="easter-eggs.js"></script>
+    <script src="news.js"></script>
+    <script src="report-bug.js"></script>
+</body>
+</html>

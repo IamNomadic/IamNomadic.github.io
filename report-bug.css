@@ -1,0 +1,32 @@
+#bug-report, #report-result {
+    font: 14px/1.6 monospace;
+}
+
+#bug-report label, #report-result label {
+    display: block;
+    margin: 16px 0 4px;
+    font-weight: bold;
+}
+
+#bug-report input, #bug-report select, #bug-report textarea, #report-text {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 2px inset var(--site-highlight);
+    background: var(--site-panel);
+    color: var(--site-text);
+    font: inherit;
+}
+
+#bug-report textarea, #report-text { resize: vertical; }
+#bug-report button, #report-email {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 12px;
+    border: 2px outset var(--site-highlight);
+    background: var(--site-panel);
+    color: var(--site-text);
+    font: inherit;
+    cursor: pointer;
+}

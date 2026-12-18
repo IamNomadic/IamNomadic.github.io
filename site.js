@@ -115,7 +115,8 @@
             ['news.html', 'News'],
             ['socials.html', 'Socials'],
             ['support.html', 'Support Me!'],
-            ['friends.html', 'Friends!']
+            ['friends.html', 'Friends!'],
+            ['report-bug.html', 'Report a Bug']
         ];
         const currentPage = location.pathname.split('/').pop() || 'index.html';
         const links = pages.map(([href, label]) => {
