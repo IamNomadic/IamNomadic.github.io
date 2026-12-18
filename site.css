@@ -92,13 +92,35 @@ body.news-page main {
 body.news-page .content { padding: 20px; }
 body.news-page h1, body.news-page h2 { font-size: 16px; margin-top: 0; }
 body.news-page p, body.news-page li { font-size: 10px; }
-body.news-page nav {
+body .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     border: 2px inset var(--site-highlight);
     padding: 10px;
-    gap: 15px;
+    gap: 10px 15px;
     margin-bottom: 20px;
+    text-align: left;
+    font: 10px/1.6 'Press Start 2P', cursive;
 }
-body.news-page nav a { font-size: 12px; text-decoration: none; }
+body .site-nav a,
+body.news-page .site-nav a,
+:root[data-theme="dark"] body .window .site-nav a:not(.btn) {
+    color: var(--site-text);
+    margin: 0;
+    font: inherit;
+    text-decoration: none;
+}
+body .site-nav a:hover,
+body.news-page .site-nav a:hover,
+:root[data-theme="dark"] body .window .site-nav a:not(.btn):hover {
+    color: var(--site-link);
+    text-decoration: underline;
+}
+body .site-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 body.news-page .news-list a { font-size: 12px; }
 body.news-page time, body.news-page .social-links span { color: var(--site-muted); }
 body.news-page .social-links a {
@@ -146,7 +168,6 @@ body button.site-console-button {
     border: 2px outset var(--site-highlight);
     padding: 6px;
     font: inherit;
-    font-size: 10px;
     cursor: pointer;
 }
 #site-preferences {
@@ -154,7 +175,8 @@ body button.site-console-button {
     max-height: calc(100dvh - 24px);
     box-sizing: border-box;
     padding: 18px;
-    font: 14px/1.6 monospace;
+    text-align: left;
+    font: 10px/1.8 'Press Start 2P', cursive;
 }
 #site-preferences::backdrop, #dos-console::backdrop { background: rgba(0, 0, 0, .8); }
 #site-preferences header, #dos-console header {
@@ -163,10 +185,21 @@ body button.site-console-button {
     align-items: center;
     gap: 12px;
 }
-#site-preferences h2, #dos-console h2 { font: bold 18px monospace; margin: 0; }
+#site-preferences header {
+    padding: 8px;
+    background: var(--site-title);
+    color: #fff;
+}
+#site-preferences h2 { font: inherit; margin: 0; }
+#dos-console h2 { font: bold 18px monospace; margin: 0; }
 #site-preferences label { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
-#site-preferences button, #site-preferences select { padding: 8px; font: inherit; }
-#site-preferences input { width: 20px; height: 20px; }
+#site-preferences button, #site-preferences select {
+    border: 2px outset var(--site-highlight);
+    padding: 8px;
+    font: inherit;
+}
+#site-preferences button { cursor: pointer; }
+#site-preferences input { width: 20px; height: 20px; flex-shrink: 0; }
 #site-preferences :focus-visible, .site-console-button:focus-visible, .site-preferences-button:focus-visible {
     outline: 3px solid var(--site-link);
     outline-offset: 2px;
@@ -236,7 +269,6 @@ body button.site-console-button {
 }
 @media (max-width: 768px) {
     body.news-page .content { padding: 10px; }
-    body.news-page nav { justify-content: center; gap: 10px; }
-    body.news-page nav a { font-size: 10px; }
+    body .site-nav { justify-content: center; gap: 10px; }
     body .title-bar { font-size: 12px; }
 }
