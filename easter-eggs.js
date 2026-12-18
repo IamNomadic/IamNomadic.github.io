@@ -4,7 +4,6 @@
         {
             id: 'konami', title: 'Konami',
             keys: ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'],
-            art: 'arcade', alt: 'An arcade cabinet lights up with thirty extra lives.',
             color: '#ff537d', sound: [[392, 523], [523, 784], [784, 1047]], wave: 'square'
         },
         {
@@ -16,8 +15,7 @@
         },
         {
             id: 'mario', title: 'Super Mario',
-            keys: [...'mario'], color: '#ff574f', art: 'mushroom',
-            alt: 'A startled red mushroom springs out of a brick block.',
+            keys: [...'mario'], color: '#ff574f',
             sound: [[180, 360], [360, 540], [540, 900]], wave: 'square'
         },
         {
@@ -36,26 +34,22 @@
         },
         {
             id: 'sonic', title: 'Sonic the Hedgehog',
-            keys: [...'sonic'], color: '#64a2ff', art: 'rings',
-            alt: 'Golden rings scatter around a blue hedgehog with wide eyes.',
+            keys: [...'sonic'], color: '#64a2ff',
             sound: [[1480, 2093], [2093, 2960], [1480, 2960]], wave: 'sine'
         },
         {
             id: 'zelda', title: 'The Legend of Zelda',
-            keys: [...'zelda'], color: '#8ae5ae', art: 'sword',
-            alt: 'A sword rises from a stone beneath three glowing golden triangles.',
+            keys: [...'zelda'], color: '#8ae5ae',
             sound: [[330, 330], [440, 440], [554, 554], [880, 880]], wave: 'triangle'
         },
         {
             id: 'street-fighter', title: 'Street Fighter II',
-            keys: [...'hadouken'], color: '#60eaff', art: 'energy',
-            alt: 'A martial artist in a white gi launches a bright blue energy blast.',
+            keys: [...'hadouken'], color: '#60eaff',
             sound: [[110, 220], [220, 880], [880, 80]], wave: 'sawtooth'
         },
         {
             id: 'mortal-kombat', title: 'Mortal Kombat',
-            keys: [...'finishhim'], color: '#ffc15e', art: 'scorpion',
-            alt: 'A yellow-masked fighter throws a chained spear toward the viewer.',
+            keys: [...'finishhim'], color: '#ffc15e',
             sound: [[1000, 120], [140, 65], [65, 40]], wave: 'sawtooth'
         },
         {
@@ -135,24 +129,8 @@
             height: calc(100dvh - 24px);
             overflow: hidden;
         }
-        #easter-egg-dialog .egg-art {
-            display: block;
-            width: 100%;
-            max-height: 60dvh;
-            margin: 0;
-            border: 0;
-            object-fit: contain;
-            animation: egg-reveal .4s ease-out;
-        }
         #easter-egg-dialog .egg-status { margin: 12px 0; }
         #easter-egg-dialog footer { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
-        @keyframes egg-reveal {
-            from { opacity: 0; transform: scale(.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            #easter-egg-dialog .egg-art { animation: none; }
-        }
     `;
     document.head.appendChild(style);
 
@@ -272,18 +250,11 @@
             dialog.append(frame, status);
             footer.append(reload, link(egg.credit, egg.source));
         } else {
-            const art = document.createElement('img');
-            art.className = 'egg-art';
-            art.src = `easter-egg-art/${egg.art}.svg`;
-            art.alt = egg.alt;
-            art.addEventListener('error', () => {
-                status.textContent = 'The reaction image could not load.';
-            });
             const replay = document.createElement('button');
             replay.type = 'button';
             replay.textContent = 'Replay sound';
             replay.addEventListener('click', () => playSound(egg, status));
-            dialog.append(art, status);
+            dialog.appendChild(status);
             footer.appendChild(replay);
             if (egg.id === 'konami') {
                 const secret = document.createElement('a');
@@ -339,11 +310,23 @@
         youtube: 'youtube.html', news: 'news.html', socials: 'socials.html',
         'support-me': 'support.html', friends: 'friends.html'
     };
+    const secretDir = `${home}/secret`;
+    const eggsDir = `${secretDir}/easter eggs`;
+    const directories = {
+        '/': ['home'],
+        '/home': ['visitor'],
+        [home]: [...Object.keys(pages), 'secret'],
+        [secretDir]: ['easter eggs'],
+        [eggsDir]: eggs.map(egg => `${egg.id}.sh`)
+    };
     let directory = home;
     const updatePrompt = () => {
         prompt.textContent = `visitor@debian:${directory === home ? '~' : directory}$`;
     };
     const resolvePath = path => {
+        path = path.replace(/\\ /g, ' ').replace(/^(['"])(.*)\1$/, '$2');
+        if (path === '~') path = home;
+        else if (path.startsWith('~/')) path = `${home}/${path.slice(2)}`;
         const parts = (path.startsWith('/') ? [] : directory.split('/').filter(Boolean));
         for (const part of path.split('/')) {
             if (!part || part === '.') continue;
@@ -352,6 +335,7 @@
         }
         return '/' + parts.join('/');
     };
+    const eggAtPath = path => eggs.find(egg => path === `${eggsDir}/${egg.id}.sh`);
     updatePrompt();
     consoleDialog.querySelector('[data-close]').addEventListener('click', () => consoleDialog.close());
     consoleDialog.addEventListener('keydown', event => event.stopPropagation());
@@ -368,7 +352,7 @@
             return;
         }
         if (command === 'help') {
-            result = 'Commands: ls, cd [directory], pwd, clear, prefs, exit';
+            result = 'Commands: ls [path], cd [directory], pwd, ./file.sh, bash file.sh, clear, prefs, exit';
         } else if (command === 'clear' || command === 'cls') {
             output.textContent = '';
         } else if (command === 'exit') {
@@ -378,30 +362,42 @@
             document.dispatchEvent(new Event('open-site-preferences'));
         } else if (command === 'pwd') {
             result = directory;
-        } else if (command === 'ls') {
-            result = directory === home ? Object.keys(pages).join('  ') :
-                directory === '/home' ? 'visitor' : 'home';
+        } else if (name === 'ls') {
+            const path = argument ? resolvePath(argument) : directory;
+            if (Object.hasOwn(directories, path)) {
+                result = directories[path].join('  ');
+            } else if (eggAtPath(path)) {
+                result = path.slice(path.lastIndexOf('/') + 1);
+            } else {
+                result = `ls: cannot access '${argument}': No such file or directory`;
+            }
         } else if (name === 'cd') {
-            const path = !argument || argument === '~' ? home :
-                resolvePath(argument.startsWith('~/') ? `${home}/${argument.slice(2)}` : argument);
+            const path = argument ? resolvePath(argument) : home;
             const page = path.startsWith(`${home}/`) ? path.slice(home.length + 1) : '';
             if (Object.hasOwn(pages, page)) {
                 window.location.href = pages[page];
-            } else if ([home, '/home', '/'].includes(path)) {
+            } else if (Object.hasOwn(directories, path)) {
                 directory = path;
                 updatePrompt();
+            } else if (eggAtPath(path)) {
+                result = `bash: cd: ${argument}: Not a directory`;
             } else {
                 result = `bash: cd: ${argument}: No such file or directory`;
             }
         } else {
-            const egg = eggs.find(entry => entry.keys.every(key => key.length === 1) &&
+            const fileCommand = name === 'bash' ? argument :
+                (command.startsWith('./') || command.startsWith('/') || command.startsWith('~/') ? command : '');
+            const egg = (fileCommand && eggAtPath(resolvePath(fileCommand))) ||
+                (!fileCommand && eggs.find(entry => entry.keys.every(key => key.length === 1) &&
                 entry.keys.join('') === command.toLowerCase()) ||
                 (['konami', 'up up down down left right left right b a',
                     'arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a'].includes(command.toLowerCase()) ?
-                    eggs.find(entry => entry.id === 'konami') : undefined);
+                    eggs.find(entry => entry.id === 'konami') : undefined));
             if (egg) {
                 consoleDialog.close();
                 foundEgg(egg);
+            } else if (fileCommand) {
+                result = `bash: ${fileCommand}: No such file or directory`;
             } else {
                 result = `bash: ${name}: command not found`;
             }

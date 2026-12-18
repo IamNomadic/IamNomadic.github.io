@@ -202,7 +202,7 @@ body .site-preferences-button svg { width: 22px; height: 22px; }
     color: #fff;
 }
 #site-preferences h2 { font: inherit; margin: 0; }
-#dos-console h2 { font: bold 18px monospace; margin: 0; }
+#dos-console h2 { font: inherit; margin: 0; }
 #site-preferences label { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
 #site-preferences button, #site-preferences select {
     border: 2px outset var(--site-highlight);
@@ -221,23 +221,25 @@ body .site-preferences-button svg { width: 22px; height: 22px; }
     width: min(720px, calc(100vw - 24px));
     height: min(480px, calc(100dvh - 24px));
     max-height: calc(100dvh - 24px);
-    padding: 0;
-    border: 2px outset #c0c0c0;
-    background: #1e1e1e;
-    color: #eee;
+    padding: 2px;
+    border: 2px solid;
+    border-color: var(--site-highlight) var(--site-shadow) var(--site-shadow) var(--site-highlight);
+    background: var(--site-panel);
+    color: var(--site-text);
     text-align: left;
     font: 14px/1.5 monospace;
 }
 #dos-console[open] { display: flex; flex-direction: column; }
 #dos-console header {
-    padding: 6px 10px;
-    background: #333;
+    padding: 8px;
+    background: var(--site-title);
+    color: #fff;
+    font: 10px/1.6 'Press Start 2P', cursive;
 }
-#dos-console h2 { font-size: 14px; }
 #dos-console button {
-    background: #333;
-    color: #eee;
-    border: 1px solid #888;
+    background: var(--site-panel);
+    color: var(--site-text);
+    border: 2px outset var(--site-highlight);
     padding: 4px 10px;
     font: inherit;
     cursor: pointer;
@@ -247,13 +249,16 @@ body .site-preferences-button svg { width: 22px; height: 22px; }
     flex: 1;
     min-height: 0;
     padding: 12px;
+    border: 2px inset var(--site-highlight);
+    background: #100e19;
+    color: #f4efff;
     overflow-y: auto;
 }
-#dos-console form { display: flex; align-items: baseline; gap: 6px; }
-#dos-console label { white-space: nowrap; color: #8ae234; }
+#dos-console form { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+#dos-console label { color: #80ffff; overflow-wrap: anywhere; }
 #dos-console input {
     flex: 1;
-    min-width: 0;
+    min-width: 8ch;
     border: 0;
     background: transparent;
     color: inherit;
