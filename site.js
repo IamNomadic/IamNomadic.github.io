@@ -98,14 +98,32 @@
         if (!dialog.open) dialog.showModal();
     };
     document.addEventListener('open-site-preferences', openPreferences);
-    const nav = document.querySelector('nav');
+    const nav = document.querySelector('.site-nav');
     if (nav) {
+        const pages = [
+            ['index.html', 'Home'],
+            ['games.html', 'Games'],
+            ['minecraft.html', 'Minecraft'],
+            ['youtube.html', 'YouTube'],
+            ['news.html', 'News'],
+            ['socials.html', 'Socials'],
+            ['support.html', 'Support Me!'],
+            ['friends.html', 'Friends!']
+        ];
+        const currentPage = location.pathname.split('/').pop() || 'index.html';
+        const links = pages.map(([href, label]) => {
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = label;
+            if (href === currentPage) link.setAttribute('aria-current', 'page');
+            return link;
+        });
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'site-preferences-button';
         button.textContent = 'Preferences';
         button.setAttribute('aria-haspopup', 'dialog');
         button.addEventListener('click', openPreferences);
-        nav.appendChild(button);
+        nav.replaceChildren(...links, button);
     }
 })();
