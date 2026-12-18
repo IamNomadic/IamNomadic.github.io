@@ -15,7 +15,10 @@
             list-style: none;
         }
         .social-links a {
-            display: block;
+            display: grid;
+            grid-template-columns: 36px minmax(0, 1fr);
+            align-content: center;
+            column-gap: 16px;
             height: 100%;
             padding: 20px;
             border: 2px solid #594273;
@@ -24,6 +27,15 @@
             overflow-wrap: anywhere;
         }
         .social-links a:hover { border-color: #00ffff; background: #2a1742; }
+        .social-links img {
+            grid-row: span 2;
+            align-self: center;
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+        :root[data-theme="dark"] .social-links img,
+        .social-links a:hover img { filter: invert(1); }
         .social-links strong { display: block; font-size: 20px; }
         .social-links span { display: block; color: #ddd; }
     </style>
@@ -50,42 +62,49 @@
         <ul class="social-links" aria-label="Social media and community">
             <li>
                 <a href="https://discord.gg/mkCwxn9dcK" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/discord.svg" alt="" width="36" height="36">
                     <strong>Discord</strong>
                     <span>Join the community</span>
                 </a>
             </li>
             <li>
                 <a href="https://www.linkedin.com/in/madsandgames" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/linkedin.svg" alt="" width="36" height="36">
                     <strong>LinkedIn</strong>
                     <span>MadSandGames</span>
                 </a>
             </li>
             <li>
                 <a href="https://www.tiktok.com/@madsandgames" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/tiktok.svg" alt="" width="36" height="36">
                     <strong>TikTok</strong>
                     <span>@madsandgames</span>
                 </a>
             </li>
             <li>
                 <a href="https://www.instagram.com/madsandgames" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/instagram.svg" alt="" width="36" height="36">
                     <strong>Instagram</strong>
                     <span>@madsandgames</span>
                 </a>
             </li>
             <li>
                 <a href="https://www.twitch.tv/madsandtv" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/twitch.svg" alt="" width="36" height="36">
                     <strong>Twitch</strong>
                     <span>madsandtv</span>
                 </a>
             </li>
             <li>
                 <a href="https://www.youtube.com/@MadSandGames" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/youtube.svg" alt="" width="36" height="36">
                     <strong>YouTube</strong>
                     <span>@MadSandGames</span>
                 </a>
             </li>
             <li>
                 <a href="https://ko-fi.com/madsandgames" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/mug-hot.svg" alt="" width="36" height="36">
                     <strong>Ko-fi</strong>
                     <span>Support MadSandGames</span>
                 </a>
@@ -95,11 +114,14 @@
         <ul class="social-links" aria-label="Steam game pages">
             <li>
                 <a href="https://store.steampowered.com/app/4292280/WellBound/" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/social/steam.svg" alt="" width="36" height="36">
                     <strong>WellBound</strong>
                     <span>View on Steam</span>
                 </a>
             </li>
         </ul>
+        <p>Icons by <a href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">Font Awesome</a>,
+            licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Brand logos belong to their respective owners.</p>
         </div>
     </main>
     <script src="site.js"></script>

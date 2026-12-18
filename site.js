@@ -33,25 +33,6 @@
         document.body.prepend(background);
     }
 
-    const consoleButton = () => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'site-console-button';
-        button.dataset.openConsole = '';
-        button.setAttribute('aria-label', 'Open console');
-        button.setAttribute('aria-haspopup', 'dialog');
-        return button;
-    };
-    for (const bar of document.querySelectorAll('.title-bar')) {
-        let controls = bar.querySelector('.title-bar-controls');
-        if (!controls) {
-            controls = document.createElement('div');
-            controls.className = 'title-bar-controls';
-            bar.appendChild(controls);
-        }
-        controls.replaceChildren(consoleButton());
-    }
-
     const dialog = document.createElement('dialog');
     dialog.id = 'site-preferences';
     dialog.setAttribute('aria-labelledby', 'site-preferences-title');
@@ -98,6 +79,32 @@
         if (!dialog.open) dialog.showModal();
     };
     document.addEventListener('open-site-preferences', openPreferences);
+    for (const bar of document.querySelectorAll('.title-bar')) {
+        let controls = bar.querySelector('.title-bar-controls');
+        if (!controls) {
+            controls = document.createElement('div');
+            controls.className = 'title-bar-controls';
+            bar.appendChild(controls);
+        }
+        const consoleButton = document.createElement('button');
+        consoleButton.type = 'button';
+        consoleButton.className = 'site-console-button';
+        consoleButton.dataset.openConsole = '';
+        consoleButton.setAttribute('aria-label', 'Open console');
+        consoleButton.setAttribute('aria-haspopup', 'dialog');
+
+        const settingsButton = document.createElement('button');
+        settingsButton.type = 'button';
+        settingsButton.className = 'site-preferences-button';
+        settingsButton.setAttribute('aria-label', 'Open site preferences');
+        settingsButton.setAttribute('aria-haspopup', 'dialog');
+        settingsButton.setAttribute('aria-controls', dialog.id);
+        settingsButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">' +
+            '<path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.5-2.4 1a8 8 0 0 0-1.7-1L15 3H9l-.3 2.9a8 8 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.6a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.5 2.4-1a8 8 0 0 0 1.7 1L9 21h6l.3-2.9a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/>' +
+            '</svg>';
+        settingsButton.addEventListener('click', openPreferences);
+        controls.append(consoleButton, settingsButton);
+    }
     const nav = document.querySelector('.site-nav');
     if (nav) {
         const pages = [
@@ -118,12 +125,6 @@
             if (href === currentPage) link.setAttribute('aria-current', 'page');
             return link;
         });
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'site-preferences-button';
-        button.textContent = 'Preferences';
-        button.setAttribute('aria-haspopup', 'dialog');
-        button.addEventListener('click', openPreferences);
-        nav.replaceChildren(...links, button);
+        nav.replaceChildren(...links);
     }
 })();

@@ -7,6 +7,8 @@ The YouTube page reads `latest-video.json`, updated daily from the channel's You
 
 The Socials tab (`socials.html`) collects confirmed MadSandGames social, community, support and Steam links. Add new profiles or game pages to its link lists; omit unconfirmed URLs. The news widget uses fixed positioning on both mobile and desktop, keeping it visible as the page scrolls.
 
+Social icons are from [Font Awesome Free 6.7.2](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs), copyright Fonticons, Inc., and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are unmodified; brand logos remain trademarks of their respective owners. The Ko-fi card uses a generic coffee icon.
+
 ## Publishing news
 
 1. Copy `news/welcome-to-madsandgames-news.html` to `news/your-post-slug.html`. Replace the title, description, date and content inside `<article>`. Keep the `../news.css` stylesheet link; relative images resolve from the article's folder.
@@ -16,7 +18,7 @@ The News tab lists every post newest-first (index order breaks same-date ties). 
 
 At widths of 1280px and above, the shared `news.js` / `news.css` widget is a scrollable sidebar with all posts, filling the spare space to the right of the centered main window. Smaller screens and maximized game windows use a bottom overlay: only the three newest posts rotate, five seconds visible, five seconds hidden, then the next headline fades in. No space is reserved above or beside the main window. Rotation pauses on mouse hover, keyboard focus, article reading or a hidden browser tab; a Pause/Resume control is also available. Reduced-motion preferences disable fading. An empty index hides the widget; failed requests show an explicit retry control.
 
-`site.css` and `site.js` share the retro window theme and main navigation. Update the page list in `site.js` to change the navigation, and update the static `.site-nav` links in the HTML pages as a fallback for visitors without JavaScript. The navigation's **Preferences** button opens browser-local saved settings for light/dark windows, background animation, news visibility, larger text and Easter egg sounds. Reduced-motion system settings override animation. Maximized game pages can open preferences with `PREFS` in the console.
+`site.css` and `site.js` share the retro window theme and main navigation. Update the page list in `site.js` to change the navigation, and update the static `.site-nav` links in the HTML pages as a fallback for visitors without JavaScript. The title bar's settings button opens browser-local saved settings for light/dark windows, background animation, news visibility, larger text and Easter egg sounds. Reduced-motion system settings override animation. Preferences can also be opened with `PREFS` in the console.
 
 Keyboard easter eggs are handled by `easter-eggs.js`, without a visible code list or counter. The blank title-bar button opens a Debian-style console. `ls` lists page directories and `cd` opens one (for example, `cd support-me`); `pwd`, `clear`, `prefs` and `exit` are also available. Mobile users can submit discovered codes there, including `konami` for the arrow-key sequence. Discoveries are saved locally, but each event can be replayed. Finding every egg adds a link to the completion page without interrupting the final event.
 
