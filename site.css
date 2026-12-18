@@ -108,6 +108,10 @@ body.news-page .site-nav a,
 :root[data-theme="dark"] body .window .site-nav a:not(.btn) {
     color: var(--site-text);
     margin: 0;
+    padding: 8px;
+    border: 2px solid;
+    border-color: var(--site-highlight) var(--site-shadow) var(--site-shadow) var(--site-highlight);
+    background: var(--site-panel);
     font: inherit;
     text-decoration: none;
 }
@@ -115,11 +119,11 @@ body .site-nav a:hover,
 body.news-page .site-nav a:hover,
 :root[data-theme="dark"] body .window .site-nav a:not(.btn):hover {
     color: var(--site-link);
-    text-decoration: underline;
+    text-decoration: none;
 }
-body .site-nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+body .site-nav a[aria-current="page"],
+body .site-nav a:active {
+    border-color: var(--site-shadow) var(--site-highlight) var(--site-highlight) var(--site-shadow);
 }
 body.news-page .news-list a { font-size: 12px; }
 body.news-page time, body.news-page .social-links span { color: var(--site-muted); }
@@ -149,27 +153,34 @@ body .title-bar {
     justify-content: space-between;
     gap: 8px;
     padding: 5px 10px;
-    font-size: 14px;
+    font: 14px/1.6 'Press Start 2P', cursive;
 }
 body .title-bar > span { overflow-wrap: anywhere; min-width: 0; }
-body .title-bar-controls { flex-shrink: 0; }
-body button.site-console-button {
+body .title-bar-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+body .title-bar-controls button {
     box-sizing: border-box;
-    width: auto;
-    height: auto;
+    width: 44px;
+    height: 44px;
     min-width: 44px;
     min-height: 44px;
-    padding: 4px 8px;
-    border: 2px outset var(--site-highlight);
-    font: bold 16px monospace;
-    cursor: pointer;
-}
-.site-preferences-button {
-    border: 2px outset var(--site-highlight);
+    display: grid;
+    place-items: center;
     padding: 6px;
-    font: inherit;
+    border: 2px solid;
+    border-color: var(--site-highlight) var(--site-shadow) var(--site-shadow) var(--site-highlight);
+    background: var(--site-panel);
+    color: var(--site-text);
     cursor: pointer;
 }
+body .title-bar-controls button:active {
+    border-color: var(--site-shadow) var(--site-highlight) var(--site-highlight) var(--site-shadow);
+}
+body .site-preferences-button svg { width: 22px; height: 22px; }
 #site-preferences {
     width: min(480px, calc(100vw - 24px));
     max-height: calc(100dvh - 24px);
