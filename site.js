@@ -113,6 +113,7 @@
             ['minecraft.html', 'Minecraft'],
             ['youtube.html', 'YouTube'],
             ['news.html', 'News'],
+            ['reviews.html', 'Reviews'],
             ['socials.html', 'Socials'],
             ['support.html', 'Support Me!'],
             ['friends.html', 'Friends!'],

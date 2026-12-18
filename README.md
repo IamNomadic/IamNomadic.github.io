@@ -9,6 +9,35 @@ The Socials tab (`socials.html`) collects confirmed MadSandGames social, communi
 
 Social icons are from [Font Awesome Free 6.7.2](https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs), copyright Fonticons, Inc., and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are unmodified; brand logos remain trademarks of their respective owners. The Ko-fi card uses a generic coffee icon.
 
+## Publishing reviews
+
+Edit `reviews.html` and paste an article like the one below inside the Movies, Anime or TV section. Remove that section's "No reviews yet" message when adding its first review. Give each review a unique, URL-friendly `id`, use S, A, B, C or D for its tier, and list its genres in `data-genres`, separated by commas. Use consistent genre names across reviews; leave the attribute empty if there are none. Publish the changes through GitHub Pages; there is no browser-based editor. Link directly to a review with `https://thedesert.ca/reviews.html#your-review-slug`.
+
+```html
+<article class="review" id="your-review-slug" data-genres="Adventure, Fantasy">
+    <h3><a href="#your-review-slug">Title of the movie or show</a></h3>
+    <div class="review-meta">
+        <strong class="review-tier">A tier</strong>
+        <time datetime="2026-12-18">December 18, 2026</time>
+    </div>
+    <p>Your spoiler-free review goes here.</p>
+    <div class="review-images">
+        <figure>
+            <img src="assets/reviews/your-image.jpg" alt="Describe the image">
+            <figcaption>Optional caption</figcaption>
+        </figure>
+    </div>
+    <details>
+        <summary>Reveal spoilers</summary>
+        <p>Your spoiler-filled thoughts go here.</p>
+    </details>
+</article>
+```
+
+Upload images to `assets/reviews/` (or use another path relative to `reviews.html`) and add a `<figure>` for each one. Remove the entire `review-images` block if there are no images, and remove `figcaption` if a caption is unnecessary. Keep spoiler text and spoiler images inside `<details>`; omit that block if the review has no spoilers. Spoilers are visually hidden, not secret: they remain in the page source.
+
+The Reviews page searches titles and filters by media type, genre and tier; results can be sorted by name or date. It shows an all-reviews collection and up to five randomly selected nonempty media, genre or tier collections. Each collection displays three reviews at a time and scrolls for more; unused slots appear until enough collections exist. Collections are chosen on page load. Without JavaScript, the reviews remain available in their original sections.
+
 ## Publishing news
 
 1. Copy `news/welcome-to-madsandgames-news.html` to `news/your-post-slug.html`. Replace the title, description, date and content inside `<article>`. Keep the `../news.css` stylesheet link; relative images resolve from the article's folder.

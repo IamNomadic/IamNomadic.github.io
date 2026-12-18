@@ -343,7 +343,7 @@
     const home = '/home/visitor';
     const pages = {
         home: 'index.html', games: 'games.html', minecraft: 'minecraft.html',
-        youtube: 'youtube.html', news: 'news.html', socials: 'socials.html',
+        youtube: 'youtube.html', news: 'news.html', reviews: 'reviews.html', socials: 'socials.html',
         'support-me': 'support.html', friends: 'friends.html', 'report-bug': 'report-bug.html'
     };
     const secretDir = `${home}/secret`;
