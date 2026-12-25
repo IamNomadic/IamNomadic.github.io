@@ -367,6 +367,8 @@
         }
     </style>
     <link rel="stylesheet" href="news.css">
+    <link rel="stylesheet" href="minecraft.css">
+    <link rel="icon" type="image/svg+xml" href="assets/minecraft/grass-block.svg">
 </head>
 <body>
 
@@ -402,59 +404,89 @@
                 <a href="report-bug.html">Report a Bug</a>
             </nav>
 
-            <h1>The Desert Minecraft Server</h1>
-            <p>Welcome to The Desert! Version 26.3 is live with better performance and lots of new content.</p>
+            <main class="mc-page">
+                <section class="mc-hero" aria-labelledby="server-title">
+                    <div class="mc-hero-copy">
+                        <p class="mc-eyebrow">WELCOME TO THE DESERT</p>
+                        <img class="mc-logo" src="assets/minecraft/title.svg" alt="Minecraft">
+                        <h1 id="server-title">Your next adventure starts here.</h1>
+                        <p>Version 26.3 is live with better performance, new worlds, and plenty more to discover.</p>
+                        <div class="mc-actions">
+                            <a class="mc-button" href="https://discord.gg/mkCwxn9dcK" target="_blank" rel="noopener noreferrer">Join Discord to play <span aria-hidden="true">&rarr;</span></a>
+                            <a class="mc-button mc-button-secondary" href="#worlds">Explore the worlds</a>
+                        </div>
+                    </div>
+                    <img class="mc-block" src="assets/minecraft/grass-block.svg" alt="Pixel art grass block">
+                </section>
 
-            <div class="server-box">
-                <p>> <span class="highlight">Server IP:</span> play.thedesert.ca</p>
-                <p>> <span class="highlight">Status:</span> Online</p>
-                <br>
-                <p>> <span class="highlight">Survival:</span></p>
-                <ul>
-                    <li>Vanilla+ additions, 40+ custom mobs, rare monsters, and blood moons with increased mob spawns.</li>
-                    <li>Rare boss monsters drop diamonds and emeralds.</li>
-                    <li>Over 40 new curses and enchantments, higher enchantment levels, and no enchantment limit or "Too Expensive" cap.</li>
-                    <li>Enchanting above level 30 can roll a cursed enchantment, with a chance at a powerful boost.</li>
-                </ul>
-                <br>
-                <p>> <span class="highlight">Hardcore:</span> Take on tougher mobs and everything from Survival. Death in this world means a 24-hour ban.</p>
-                <br>
-                <p>> <span class="highlight">Custom Skyblock:</span> Explore a hand-built adventure map with a huge island for every biome, spread across thousands of blocks. Find unique hidden loot on each handmade island; every block is obtainable.</p>
-                <br>
-                <p>> <span class="highlight">Aether:</span> Play the Aether modpack world on Minecraft 1.21.1. Join using the same server IP.</p>
-                <br>
-                <p>> To play on any world, whitelist yourself through our Discord. The server was made in collaboration with Funkas, and we're always taking suggestions!</p>
-            </div>
+                <section class="mc-server-info" aria-label="Server connection">
+                    <div><span class="mc-label">SERVER ADDRESS</span><strong>play.thedesert.ca</strong></div>
+                    <div><span class="mc-label">SERVER STATUS</span><strong><span class="mc-status-dot" aria-hidden="true"></span> Online</strong></div>
+                    <p>Whitelist yourself through Discord to play on any world.</p>
+                </section>
 
-            <div class="button-group">
-                <a href="https://discord.gg/mkCwxn9dcK" target="_blank" rel="noopener noreferrer" class="btn">Join Discord to Get Whitelisted</a>
-            </div>
+                <section class="mc-worlds" id="worlds" aria-labelledby="worlds-title">
+                    <p class="mc-eyebrow">PICK YOUR ADVENTURE</p>
+                    <h2 id="worlds-title">One server. Four worlds.</h2>
+                    <div class="mc-world-grid">
+                        <article class="mc-card mc-survival">
+                            <div class="mc-card-art mc-survival-art">
+                                <img src="assets/minecraft/grass-block.svg" alt="" loading="lazy">
+                                <span>VANILLA+</span>
+                            </div>
+                            <div class="mc-card-body">
+                                <p class="mc-card-tag">THE CLASSIC, REIMAGINED</p>
+                                <h3>Survival</h3>
+                                <p>Explore a vanilla+ world with 40+ custom mobs, rare monsters, and blood moons with increased mob spawns. Rare bosses drop diamonds and emeralds.</p>
+                                <p>Discover over 40 new curses and enchantments, higher enchantment levels, and no enchantment limit or "Too Expensive" cap. Enchanting above level 30 can roll a cursed enchantment with a powerful boost.</p>
+                            </div>
+                        </article>
+                        <article class="mc-card">
+                            <div class="mc-card-art mc-hardcore-art">
+                                <img src="assets/minecraft/hardcore-heart.svg" alt="Pixel art hardcore heart" loading="lazy">
+                                <span>ONE LIFE AT A TIME</span>
+                            </div>
+                            <div class="mc-card-body">
+                                <p class="mc-card-tag">RAISE THE STAKES</p>
+                                <h3>Hardcore</h3>
+                                <p>Everything from Survival, with tougher mobs. Die in this world and you'll be banned from it for 24 hours.</p>
+                            </div>
+                        </article>
+                        <article class="mc-card">
+                            <div class="mc-card-art mc-scene">
+                                <img src="assets/minecraft/skyblock.svg" alt="Pixel art floating skyblock island" loading="lazy">
+                            </div>
+                            <div class="mc-card-body">
+                                <p class="mc-card-tag">A WORLD ABOVE THE CLOUDS</p>
+                                <h3>Custom Skyblock</h3>
+                                <p>Explore a hand-built adventure spanning thousands of blocks, with an island for every biome and unique hidden loot on each one. Every block is obtainable.</p>
+                            </div>
+                        </article>
+                        <article class="mc-card">
+                            <div class="mc-card-art mc-scene">
+                                <img src="assets/minecraft/aether-portal.svg" alt="Pixel art Aether portal among the clouds" loading="lazy">
+                            </div>
+                            <div class="mc-card-body">
+                                <p class="mc-card-tag">BEYOND THE OVERWORLD</p>
+                                <h3>The Aether</h3>
+                                <p>Play the Aether modpack world on Minecraft 1.21.1. Join using the same server IP.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="mc-community">
+                    <div>
+                        <p class="mc-eyebrow">BETTER TOGETHER</p>
+                        <h2>Come build with us.</h2>
+                        <p>Made in collaboration with Funkas. We're always taking suggestions!</p>
+                    </div>
+                    <a class="mc-button" href="https://discord.gg/mkCwxn9dcK" target="_blank" rel="noopener noreferrer">Get whitelisted on Discord <span aria-hidden="true">&rarr;</span></a>
+                </section>
+            </main>
         </div>
     </div>
 
-    <div id="imageModal" class="modal">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImg">
-    </div>
-
-    <script>
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("modalImg");
-    const span = document.getElementsByClassName("close")[0];
-    const contentImages = document.querySelectorAll(".content img");
-
-    if (modal && contentImages.length > 0) {
-        contentImages.forEach(img => {
-            img.style.cursor = "pointer";
-            img.onclick = function() {
-                modal.style.display = "block";
-                modalImg.src = this.src;
-            }
-        });
-
-        span.onclick = function() { modal.style.display = "none"; }
-        modal.onclick = function(e) { if (e.target !== modalImg) modal.style.display = "none"; }
-    }</script>
     <script src="site.js"></script>
     <script src="easter-eggs.js"></script>
     <script src="news.js"></script>
