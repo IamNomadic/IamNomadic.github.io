@@ -169,10 +169,6 @@
 
     const playSound = async (egg, status) => {
         stopSound();
-        if (document.documentElement.dataset.sound === 'off') {
-            status.textContent = 'Easter egg sounds are disabled in site preferences.';
-            return;
-        }
         let context;
         try {
             context = new AudioContext();
@@ -449,10 +445,6 @@
             commandInput.focus();
         }
     });
-    document.addEventListener('site-preferences-change', () => {
-        if (document.documentElement.dataset.sound === 'off') stopSound();
-    });
-
     const recentKeys = [];
     const longestCode = Math.max(...eggs.map(egg => egg.keys.length));
     document.addEventListener('keydown', event => {
