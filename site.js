@@ -1,12 +1,12 @@
 (() => {
     const storageKey = 'madsandgames-site-preferences';
-    const defaults = { theme: 'light', animation: true, news: true, largeText: false, sound: true };
+    const defaults = { theme: 'light', animation: true, news: true, largeText: false };
     let preferences = { ...defaults };
     try {
         const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
         if (saved && typeof saved === 'object') {
             if (saved.theme === 'light' || saved.theme === 'dark') preferences.theme = saved.theme;
-            for (const key of ['animation', 'news', 'largeText', 'sound']) {
+            for (const key of ['animation', 'news', 'largeText']) {
                 if (typeof saved[key] === 'boolean') preferences[key] = saved[key];
             }
         }
@@ -19,7 +19,6 @@
         root.dataset.animation = preferences.animation ? 'on' : 'off';
         root.dataset.news = preferences.news ? 'on' : 'off';
         root.dataset.largeText = preferences.largeText ? 'on' : 'off';
-        root.dataset.sound = preferences.sound ? 'on' : 'off';
         document.dispatchEvent(new Event('site-preferences-change'));
     };
     apply();
@@ -43,7 +42,6 @@
         '<label><input type="checkbox" name="animation">Animated background</label>' +
         '<label><input type="checkbox" name="news">Show news popup / sidebar</label>' +
         '<label><input type="checkbox" name="largeText">Larger text</label>' +
-        '<label><input type="checkbox" name="sound">Easter egg sounds</label>' +
         '<p>Reduced-motion system settings always take priority. Preferences apply to this browser.</p>' +
         '<button type="button" data-reset>Reset preferences</button><p role="status"></p>';
     document.body.appendChild(dialog);
